@@ -1,0 +1,17 @@
+{
+  "measuredAt": "2026-12-17T19:20:15.170Z",
+  "note": "docker image inspect .Size, bytes, uncompressed on disk",
+  "base": {
+    "node:22-alpine": 163689410
+  },
+  "images": {
+    "openrole/listings:0.3.0": 176125269,
+    "openrole/search:0.3.0": 176125802,
+    "openrole/matching:0.3.0": 176125626,
+    "openrole/ingestion:0.3.0": 176124501,
+    "openrole/applications:0.3.0": 176131092,
+    "openrole/notifications:0.3.0": 176124496,
+    "openrole/api:0.3.0": 174239560,
+    "openrole/web:0.3.0": 226135426
+  }
+}

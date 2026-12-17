@@ -1,0 +1,1769 @@
+{
+ "name": "hpa-10x",
+ "multiplier": 10,
+ "loadSeconds": 150,
+ "loadEndedAtSecond": 151,
+ "cooldownSeconds": 90,
+ "k6": {
+  "requests": 105044,
+  "failed": 0,
+  "failedRate": 0,
+  "checksFailed": 0,
+  "p95Ms": 19.120499999999954,
+  "maxMs": 129.549
+ },
+ "summary": {
+  "applications": {
+   "startReplicas": 2,
+   "peakReplicas": 4,
+   "finalReplicas": 4,
+   "secondsToFirstScaleOut": 45,
+   "peakCpuPct": 120
+  },
+  "ingestion": {
+   "startReplicas": 2,
+   "peakReplicas": 2,
+   "finalReplicas": 2,
+   "secondsToFirstScaleOut": null,
+   "peakCpuPct": 75
+  },
+  "listings": {
+   "startReplicas": 2,
+   "peakReplicas": 2,
+   "finalReplicas": 2,
+   "secondsToFirstScaleOut": null,
+   "peakCpuPct": 35
+  },
+  "matching": {
+   "startReplicas": 3,
+   "peakReplicas": 4,
+   "finalReplicas": 4,
+   "secondsToFirstScaleOut": 136,
+   "peakCpuPct": 105
+  },
+  "search": {
+   "startReplicas": 2,
+   "peakReplicas": 4,
+   "finalReplicas": 4,
+   "secondsToFirstScaleOut": 45,
+   "peakCpuPct": 262
+  }
+ },
+ "samples": [
+  {
+   "t": 0,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 20
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 2,
+     "cpuPct": 40
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    }
+   ]
+  },
+  {
+   "t": 5,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 20
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 2,
+     "cpuPct": 40
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    }
+   ]
+  },
+  {
+   "t": 10,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 20
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 2,
+     "cpuPct": 40
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    }
+   ]
+  },
+  {
+   "t": 15,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 44
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 36
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 23
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 45
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 56
+    }
+   ]
+  },
+  {
+   "t": 20,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 44
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 36
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 23
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 45
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 56
+    }
+   ]
+  },
+  {
+   "t": 25,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 44
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 36
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 23
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 45
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 56
+    }
+   ]
+  },
+  {
+   "t": 30,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 3,
+     "cpuPct": 81
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 65
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 4,
+     "cpuPct": 149
+    }
+   ]
+  },
+  {
+   "t": 35,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 3,
+     "cpuPct": 81
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 65
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 4,
+     "cpuPct": 149
+    }
+   ]
+  },
+  {
+   "t": 40,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 2,
+     "desired": 3,
+     "cpuPct": 81
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 65
+    },
+    {
+     "name": "search",
+     "current": 2,
+     "desired": 4,
+     "cpuPct": 149
+    }
+   ]
+  },
+  {
+   "t": 45,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 3,
+     "desired": 4,
+     "cpuPct": 120
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 71
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 3,
+     "cpuPct": 91
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 262
+    }
+   ]
+  },
+  {
+   "t": 50,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 3,
+     "desired": 4,
+     "cpuPct": 120
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 71
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 3,
+     "cpuPct": 91
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 262
+    }
+   ]
+  },
+  {
+   "t": 56,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 3,
+     "desired": 4,
+     "cpuPct": 120
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 71
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "matching",
+     "current": 2,
+     "desired": 3,
+     "cpuPct": 91
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 262
+    }
+   ]
+  },
+  {
+   "t": 61,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 115
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 74
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 105
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 258
+    }
+   ]
+  },
+  {
+   "t": 66,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 115
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 74
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 105
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 258
+    }
+   ]
+  },
+  {
+   "t": 71,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 115
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 74
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 105
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 258
+    }
+   ]
+  },
+  {
+   "t": 76,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 109
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 100
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 201
+    }
+   ]
+  },
+  {
+   "t": 81,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 109
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 100
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 201
+    }
+   ]
+  },
+  {
+   "t": 86,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 109
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 100
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 201
+    }
+   ]
+  },
+  {
+   "t": 91,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 89
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 71
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 96
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 164
+    }
+   ]
+  },
+  {
+   "t": 96,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 89
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 71
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 96
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 164
+    }
+   ]
+  },
+  {
+   "t": 101,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 89
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 71
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 96
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 164
+    }
+   ]
+  },
+  {
+   "t": 106,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 82
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 68
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 94
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 141
+    }
+   ]
+  },
+  {
+   "t": 111,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 82
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 68
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 94
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 141
+    }
+   ]
+  },
+  {
+   "t": 116,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 82
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 68
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 3,
+     "cpuPct": 94
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 141
+    }
+   ]
+  },
+  {
+   "t": 121,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 29
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 4,
+     "cpuPct": 79
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 139
+    }
+   ]
+  },
+  {
+   "t": 126,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 29
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 4,
+     "cpuPct": 79
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 139
+    }
+   ]
+  },
+  {
+   "t": 131,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 29
+    },
+    {
+     "name": "matching",
+     "current": 3,
+     "desired": 4,
+     "cpuPct": 79
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 139
+    }
+   ]
+  },
+  {
+   "t": 136,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 75
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 31
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 83
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 136
+    }
+   ]
+  },
+  {
+   "t": 141,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 75
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 31
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 83
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 136
+    }
+   ]
+  },
+  {
+   "t": 146,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 75
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 31
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 83
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 136
+    }
+   ]
+  },
+  {
+   "t": 151,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 76
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 138
+    }
+   ]
+  },
+  {
+   "t": 156,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 76
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 138
+    }
+   ]
+  },
+  {
+   "t": 162,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 75
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 30
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 76
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 138
+    }
+   ]
+  },
+  {
+   "t": 167,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 71
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 73
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 138
+    }
+   ]
+  },
+  {
+   "t": 172,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 71
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 73
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 138
+    }
+   ]
+  },
+  {
+   "t": 177,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 71
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 70
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 73
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 138
+    }
+   ]
+  },
+  {
+   "t": 182,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 58
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 66
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 65
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 84
+    }
+   ]
+  },
+  {
+   "t": 187,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 58
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 66
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 65
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 84
+    }
+   ]
+  },
+  {
+   "t": 192,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 58
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 66
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 28
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 65
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 84
+    }
+   ]
+  },
+  {
+   "t": 197,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 47
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 24
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 45
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 27
+    }
+   ]
+  },
+  {
+   "t": 202,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 47
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 24
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 45
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 27
+    }
+   ]
+  },
+  {
+   "t": 207,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 47
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 32
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 24
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 45
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 27
+    }
+   ]
+  },
+  {
+   "t": 212,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 27
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 48
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 27
+    }
+   ]
+  },
+  {
+   "t": 217,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 27
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 48
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 27
+    }
+   ]
+  },
+  {
+   "t": 222,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 27
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 48
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 27
+    }
+   ]
+  },
+  {
+   "t": 227,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 27
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 49
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 28
+    }
+   ]
+  },
+  {
+   "t": 232,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 27
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 49
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 28
+    }
+   ]
+  },
+  {
+   "t": 237,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 46
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 27
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 49
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 4,
+     "cpuPct": 28
+    }
+   ]
+  },
+  {
+   "t": 242,
+   "hpa": [
+    {
+     "name": "applications",
+     "current": 4,
+     "desired": 3,
+     "cpuPct": 47
+    },
+    {
+     "name": "ingestion",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 35
+    },
+    {
+     "name": "listings",
+     "current": 2,
+     "desired": 2,
+     "cpuPct": 26
+    },
+    {
+     "name": "matching",
+     "current": 4,
+     "desired": 3,
+     "cpuPct": 49
+    },
+    {
+     "name": "search",
+     "current": 4,
+     "desired": 2,
+     "cpuPct": 28
+    }
+   ]
+  }
+ ]
+}

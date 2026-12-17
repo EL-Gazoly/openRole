@@ -1,0 +1,108 @@
+{
+  "measuredAt": "2026-12-17T19:20:15.171Z",
+  "note": "taken right after the 10x HPA run, so replica counts are scaled out",
+  "dockerVmMemTotalBytes": 4108828672,
+  "dockerStats": [
+    {
+      "container": "openrole-control-plane",
+      "memUsage": "1.49GiB / 3.827GiB"
+    },
+    {
+      "container": "openrole-postgres-services-1",
+      "memUsage": "128MiB / 256MiB"
+    },
+    {
+      "container": "openrole-kafka-2-1",
+      "memUsage": "224.6MiB / 640MiB"
+    },
+    {
+      "container": "openrole-kafka-1-1",
+      "memUsage": "220.6MiB / 640MiB"
+    },
+    {
+      "container": "openrole-kafka-3-1",
+      "memUsage": "368MiB / 640MiB"
+    },
+    {
+      "container": "8return-demo-db-1",
+      "memUsage": "6.688MiB / 3.827GiB"
+    }
+  ],
+  "kubectlTopPods": [
+    {
+      "pod": "api-5657cfbb5-fqg5r",
+      "cpu": "2m",
+      "mem": "42Mi"
+    },
+    {
+      "pod": "applications-57c5bdf95f-8dgnx",
+      "cpu": "48m",
+      "mem": "40Mi"
+    },
+    {
+      "pod": "applications-57c5bdf95f-sln7m",
+      "cpu": "43m",
+      "mem": "32Mi"
+    },
+    {
+      "pod": "applications-57c5bdf95f-xt5j7",
+      "cpu": "47m",
+      "mem": "39Mi"
+    },
+    {
+      "pod": "ingestion-87f76c589-b4gt7",
+      "cpu": "35m",
+      "mem": "34Mi"
+    },
+    {
+      "pod": "ingestion-87f76c589-ld9sg",
+      "cpu": "35m",
+      "mem": "34Mi"
+    },
+    {
+      "pod": "listings-6f4b76f8b-2n66t",
+      "cpu": "27m",
+      "mem": "32Mi"
+    },
+    {
+      "pod": "listings-6f4b76f8b-4gmr2",
+      "cpu": "27m",
+      "mem": "33Mi"
+    },
+    {
+      "pod": "matching-9b579cb4d-24hm2",
+      "cpu": "47m",
+      "mem": "35Mi"
+    },
+    {
+      "pod": "matching-9b579cb4d-hrp5d",
+      "cpu": "48m",
+      "mem": "38Mi"
+    },
+    {
+      "pod": "matching-9b579cb4d-prskh",
+      "cpu": "50m",
+      "mem": "38Mi"
+    },
+    {
+      "pod": "notifications-69d975cd6f-4rnxc",
+      "cpu": "45m",
+      "mem": "33Mi"
+    },
+    {
+      "pod": "search-7d74845575-dsfpt",
+      "cpu": "29m",
+      "mem": "39Mi"
+    },
+    {
+      "pod": "search-7d74845575-mxdqs",
+      "cpu": "31m",
+      "mem": "39Mi"
+    },
+    {
+      "pod": "web-68f4bf4cd6-l4rkh",
+      "cpu": "4m",
+      "mem": "38Mi"
+    }
+  ]
+}

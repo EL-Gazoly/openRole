@@ -1,0 +1,48 @@
+{
+  "name": "bad-deploy-rollback",
+  "start": "2026-12-17T19:09:42.651Z",
+  "helmArgs": [
+    "--set",
+    "image.tag=0.2.0",
+    "--set",
+    "postgres.password=wrong"
+  ],
+  "before": {
+    "revision": 2,
+    "images": "api=openrole/api:0.2.0 applications=openrole/applications:0.2.0 ingestion=openrole/ingestion:0.2.0 listings=openrole/listings:0.2.0 matching=openrole/matching:0.2.0 notifications=openrole/notifications:0.2.0 search=openrole/search:0.2.0 web=openrole/web:0.2.0"
+  },
+  "load": {
+    "durationS": 120,
+    "multiplier": 1
+  },
+  "upgrade": {
+    "seconds": 60.505,
+    "ok": false,
+    "output": "resource Deployment/default/notifications not ready. status: InProgress, message: Pending termination: 1 | resource Deployment/default/search not ready. status: InProgress, message: Updated: 1/2 | context deadline exceeded"
+  },
+  "afterUpgrade": {
+    "revision": 3,
+    "images": "api=openrole/api:0.2.0 applications=openrole/applications:0.2.0 ingestion=openrole/ingestion:0.2.0 listings=openrole/listings:0.2.0 matching=openrole/matching:0.2.0 notifications=openrole/notifications:0.2.0 search=openrole/search:0.2.0 web=openrole/web:0.2.0"
+  },
+  "rollback": {
+    "toRevision": 2,
+    "seconds": 6.716,
+    "ok": true
+  },
+  "afterRollback": {
+    "revision": 4,
+    "images": "api=openrole/api:0.2.0 applications=openrole/applications:0.2.0 ingestion=openrole/ingestion:0.2.0 listings=openrole/listings:0.2.0 matching=openrole/matching:0.2.0 notifications=openrole/notifications:0.2.0 search=openrole/search:0.2.0 web=openrole/web:0.2.0"
+  },
+  "applications": {
+    "submitted": 518,
+    "failed": 83
+  },
+  "k6": {
+    "requests": 8444,
+    "failed": 0,
+    "failedRate": 0,
+    "checksFailed": 0,
+    "p95Ms": 6.607249999999998,
+    "maxMs": 766.349
+  }
+}

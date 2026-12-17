@@ -1,0 +1,36 @@
+{
+  "name": "rolling-update",
+  "start": "2026-12-17T19:07:00.555Z",
+  "helmArgs": [
+    "--set",
+    "image.tag=0.2.0"
+  ],
+  "before": {
+    "revision": 1,
+    "images": "api=openrole/api:0.1.0 applications=openrole/applications:0.1.0 ingestion=openrole/ingestion:0.1.0 listings=openrole/listings:0.1.0 matching=openrole/matching:0.1.0 notifications=openrole/notifications:0.1.0 search=openrole/search:0.1.0 web=openrole/web:0.1.0"
+  },
+  "load": {
+    "durationS": 120,
+    "multiplier": 1
+  },
+  "upgrade": {
+    "seconds": 130.392,
+    "ok": true,
+    "output": "REVISION: 2 | DESCRIPTION: Upgrade complete | TEST SUITE: None"
+  },
+  "afterUpgrade": {
+    "revision": 2,
+    "images": "api=openrole/api:0.2.0 applications=openrole/applications:0.2.0 ingestion=openrole/ingestion:0.2.0 listings=openrole/listings:0.2.0 matching=openrole/matching:0.2.0 notifications=openrole/notifications:0.2.0 search=openrole/search:0.2.0 web=openrole/web:0.2.0"
+  },
+  "applications": {
+    "submitted": 601
+  },
+  "k6": {
+    "requests": 8443,
+    "failed": 0,
+    "failedRate": 0,
+    "checksFailed": 0,
+    "p95Ms": 5.350199999999997,
+    "maxMs": 69.773
+  }
+}
