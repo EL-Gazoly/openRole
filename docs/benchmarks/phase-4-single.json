@@ -1,0 +1,39 @@
+{
+  "mode": "single",
+  "runs": 50,
+  "dataset": {
+    "bigEmployer": "ef75869b-3c7b-4b46-b35b-90f27d7b75d6",
+    "bigCount": 395,
+    "bigListing": "99f0a433-9199-4283-b536-775029b9d8ea",
+    "medianEmployer": "81ae7263-76eb-49fc-8eca-732900d2ccde",
+    "medianCount": 50,
+    "applicant": "77758b95-aec0-4522-9d59-6b4e2ff5579a"
+  },
+  "results": [
+    {
+      "query": "dashboard",
+      "p50_ms": 0.27,
+      "p95_ms": 0.51
+    },
+    {
+      "query": "listingApps",
+      "p50_ms": 0.19,
+      "p95_ms": 0.21
+    },
+    {
+      "query": "newest",
+      "p50_ms": 0.23,
+      "p95_ms": 0.26
+    },
+    {
+      "query": "byCategory",
+      "p50_ms": 0.68,
+      "p95_ms": 0.81
+    },
+    {
+      "query": "applicantHistory",
+      "p50_ms": 0.22,
+      "p95_ms": 0.24
+    }
+  ]
+}
