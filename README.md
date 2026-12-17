@@ -2,7 +2,7 @@
 
 A job board built to practice backend and infrastructure work: replication, partitioning, failover, messaging, Kubernetes and observability. Work is split into phases, each with a decision log in `docs/decisions/`.
 
-Status: Phase 1 (modular monolith with a read replica).
+Status: Phase 2 done (monthly partitioning and archiving). Next: Phase 3, high availability.
 
 ## Run locally
 
@@ -34,5 +34,6 @@ Postgres primary is on `localhost:5440` and the replica on `localhost:5441`.
 - `apps/web`: Next.js frontend
 - `db`: migrations and seed data
 - `infra`: Postgres replication setup
-- `scripts`: migration, seed and replication lag scripts
+- `scripts`: migration, seed, benchmark and replication lag scripts
 - `docs/decisions`: decision log per phase
+- `docs/benchmarks`: raw benchmark output
