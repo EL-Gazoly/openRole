@@ -25,14 +25,31 @@ export function installShutdown(close: () => Promise<void>) {
   const stop = async () => {
     if (state.draining) return;
     state.draining = true;
+    console.log('shutdown: draining');
     const force = setTimeout(() => process.exit(1), 20000);
     force.unref();
     await new Promise((r) => setTimeout(r, drainMs));
     await close();
     await Promise.allSettled(hooks.map((h) => h()));
     await Promise.allSettled(pools.map((p) => p.end()));
+    console.log('shutdown: done');
     process.exit(0);
   };
   process.on('SIGTERM', stop);
   process.on('SIGINT', stop);
+}
+
+export async function preflight(): Promise<void> {
+  let last = '';
+  for (let i = 0; i < 5; i++) {
+    try {
+      await Promise.all(pools.map((p) => p.query('SELECT 1')));
+      return;
+    } catch (e) {
+      last = (e as Error).message;
+      await new Promise((r) => setTimeout(r, 1000));
+    }
+  }
+  console.error(`preflight failed, exiting before joining any consumer group: ${last}`);
+  process.exit(1);
 }

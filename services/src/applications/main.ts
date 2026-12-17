@@ -5,6 +5,7 @@ import { OutboxRelay, enqueue } from '../shared/outbox';
 import { runConsumer, stats } from '../shared/consumer';
 import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, grpcClient, callUnary } from '../shared/grpc';
+import { preflight } from '../shared/lifecycle';
 
 const pool = makePool('applications_db', 30);
 const relay = new OutboxRelay('applications', pool);
@@ -101,6 +102,7 @@ async function apply(body: any, key: string) {
 }
 
 async function main() {
+  await preflight();
   await runConsumer({
     service: 'applications',
     group: 'applications-saga',

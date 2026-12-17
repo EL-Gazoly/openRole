@@ -3,11 +3,13 @@ import { makePool, tx } from '../shared/db';
 import { OutboxRelay, enqueue } from '../shared/outbox';
 import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, serveGrpc } from '../shared/grpc';
+import { preflight } from '../shared/lifecycle';
 
 const pool = makePool('listings_db');
 const relay = new OutboxRelay('listings', pool);
 
 async function main() {
+  await preflight();
   const Svc = loadService('listings.proto', 'openrole.listings', 'Listings');
   await serveGrpc(5101, Svc, {
     GetListing: async (call: any, cb: any) => {

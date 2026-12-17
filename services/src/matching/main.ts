@@ -4,11 +4,13 @@ import { runConsumer, stats } from '../shared/consumer';
 import { serveHttp } from '../shared/http';
 import { loadService, serveGrpc } from '../shared/grpc';
 import { embed, cosine } from '../shared/embed';
+import { preflight } from '../shared/lifecycle';
 
 const pool = makePool('matching_db', 20);
 const relay = new OutboxRelay('matching', pool);
 
 async function main() {
+  await preflight();
   await runConsumer({
     service: 'matching',
     group: 'matching-listing-vectors',

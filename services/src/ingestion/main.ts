@@ -5,11 +5,13 @@ import { runConsumer, stats } from '../shared/consumer';
 import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, serveGrpc } from '../shared/grpc';
 import { FAULTS } from '../shared/config';
+import { preflight } from '../shared/lifecycle';
 
 const pool = makePool('ingestion_db', 20);
 const relay = new OutboxRelay('ingestion', pool);
 
 async function main() {
+  await preflight();
   await runConsumer({
     service: 'ingestion',
     group: 'ingestion-parser',

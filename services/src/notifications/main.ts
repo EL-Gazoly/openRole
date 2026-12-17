@@ -5,6 +5,7 @@ import { OutboxRelay, enqueue } from '../shared/outbox';
 import { runConsumer, stats } from '../shared/consumer';
 import { serveHttp, HttpError } from '../shared/http';
 import { FAULTS } from '../shared/config';
+import { preflight } from '../shared/lifecycle';
 
 const pool = makePool('notifications_db', 20);
 const relay = new OutboxRelay('notifications', pool);
@@ -16,6 +17,7 @@ async function sendEmail(c: PoolClient, dedupeKey: string, to: string, kind: str
 }
 
 async function main() {
+  await preflight();
   await runConsumer({
     service: 'notifications',
     group: 'notifications-alerts',

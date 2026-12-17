@@ -3,11 +3,13 @@ import { runConsumer, stats } from '../shared/consumer';
 import { makeKafka, envelope } from '../shared/kafka';
 import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, grpcClient, callUnary } from '../shared/grpc';
+import { preflight } from '../shared/lifecycle';
 
 const pool = makePool('search_db', 20);
 const MATCHING_ADDR = process.env.MATCHING_ADDR ?? 'localhost:5104';
 
 async function main() {
+  await preflight();
   await runConsumer({
     service: 'search',
     group: 'search-indexer',
