@@ -1,0 +1,97 @@
+{
+  "multiplier": 1,
+  "startedAt": "2026-12-17T18:02:42.000Z",
+  "k6": {
+    "iterationsPerSec": 64.99812765707352,
+    "httpReqs": 4244,
+    "httpFailedRate": 0,
+    "httpP95Ms": 6.1099936999999995,
+    "httpAvgMs": 2.664801308906694,
+    "httpMaxMs": 128.273958,
+    "droppedIterations": 0,
+    "checks": "4204/4204"
+  },
+  "applications": {
+    "created": 301,
+    "statusCounts": {
+      "submitted": 301
+    },
+    "duplicatePairs": 0,
+    "compensated": 0,
+    "createdToCompletedMs": {
+      "p50": 436.787,
+      "p95": 538.645,
+      "p99": 625.066,
+      "max": 726.863
+    },
+    "firstCreatedToLastCompletedSec": 60.45,
+    "endToEndThroughputPerSec": 4.979321753515301
+  },
+  "consumerLag": {
+    "search-indexer": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-listing-vectors": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "notifications-alerts": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "ingestion-parser": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-embed": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-score": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "applications-saga": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "notifications-employer": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "applications-complete": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-cleanup": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "notifications-applicant": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "applications-compensator": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "search-view-counter": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    }
+  }
+}

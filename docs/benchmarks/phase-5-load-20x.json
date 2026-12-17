@@ -1,0 +1,97 @@
+{
+  "multiplier": 20,
+  "startedAt": "2026-12-17T18:07:43.000Z",
+  "k6": {
+    "iterationsPerSec": 1298.4044414240861,
+    "httpReqs": 84024,
+    "httpFailedRate": 0,
+    "httpP95Ms": 7.556343749999994,
+    "httpAvgMs": 2.733502138472327,
+    "httpMaxMs": 182.87175,
+    "droppedIterations": 20,
+    "checks": "83984/83984"
+  },
+  "applications": {
+    "created": 6001,
+    "statusCounts": {
+      "submitted": 6001
+    },
+    "duplicatePairs": 0,
+    "compensated": 0,
+    "createdToCompletedMs": {
+      "p50": 342.137,
+      "p95": 487.057,
+      "p99": 544.934,
+      "max": 649.643
+    },
+    "firstCreatedToLastCompletedSec": 60.368,
+    "endToEndThroughputPerSec": 99.40697058043996
+  },
+  "consumerLag": {
+    "search-indexer": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-listing-vectors": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "notifications-alerts": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "ingestion-parser": {
+      "peak": 1,
+      "peakAtSec": 53,
+      "lastNonZeroSec": 53
+    },
+    "matching-embed": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-score": {
+      "peak": 6,
+      "peakAtSec": 37,
+      "lastNonZeroSec": 37
+    },
+    "applications-saga": {
+      "peak": 7,
+      "peakAtSec": 28,
+      "lastNonZeroSec": 28
+    },
+    "notifications-employer": {
+      "peak": 1,
+      "peakAtSec": 31,
+      "lastNonZeroSec": 31
+    },
+    "applications-complete": {
+      "peak": 7,
+      "peakAtSec": 34,
+      "lastNonZeroSec": 34
+    },
+    "matching-cleanup": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "notifications-applicant": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "applications-compensator": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "search-view-counter": {
+      "peak": 191,
+      "peakAtSec": 58,
+      "lastNonZeroSec": 58
+    }
+  }
+}

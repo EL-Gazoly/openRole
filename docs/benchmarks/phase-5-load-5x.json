@@ -1,0 +1,97 @@
+{
+  "multiplier": 5,
+  "startedAt": "2026-12-17T18:06:30.000Z",
+  "k6": {
+    "iterationsPerSec": 324.65809317746584,
+    "httpReqs": 21036,
+    "httpFailedRate": 0,
+    "httpP95Ms": 5.312031749999998,
+    "httpAvgMs": 2.90003519048298,
+    "httpMaxMs": 354.653542,
+    "droppedIterations": 7,
+    "checks": "20996/20996"
+  },
+  "applications": {
+    "created": 1501,
+    "statusCounts": {
+      "submitted": 1501
+    },
+    "duplicatePairs": 0,
+    "compensated": 0,
+    "createdToCompletedMs": {
+      "p50": 354.542,
+      "p95": 513.494,
+      "p99": 842.826,
+      "max": 1416.604
+    },
+    "firstCreatedToLastCompletedSec": 60.321,
+    "endToEndThroughputPerSec": 24.8835397291159
+  },
+  "consumerLag": {
+    "search-indexer": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-listing-vectors": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "notifications-alerts": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "ingestion-parser": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-embed": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-score": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "applications-saga": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "notifications-employer": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "applications-complete": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "matching-cleanup": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "notifications-applicant": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "applications-compensator": {
+      "peak": 0,
+      "peakAtSec": 0,
+      "lastNonZeroSec": -1
+    },
+    "search-view-counter": {
+      "peak": 51,
+      "peakAtSec": 4,
+      "lastNonZeroSec": 20
+    }
+  }
+}
