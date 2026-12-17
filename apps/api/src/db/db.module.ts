@@ -5,9 +5,9 @@ export const PRIMARY = Symbol('PRIMARY_POOL');
 export const REPLICA = Symbol('REPLICA_POOL');
 
 const primaryUrl =
-  process.env.DATABASE_URL ?? 'postgres://openrole:openrole_dev@localhost:5432/openrole';
+  process.env.DATABASE_URL ?? 'postgres://openrole:openrole_dev@localhost:5440/openrole';
 const replicaUrl =
-  process.env.REPLICA_DATABASE_URL ?? 'postgres://openrole:openrole_dev@localhost:5433/openrole';
+  process.env.REPLICA_DATABASE_URL ?? 'postgres://openrole:openrole_dev@localhost:5441/openrole';
 @Global()
 @Module({
   providers: [

@@ -11,7 +11,7 @@ services:
       postgres -c wal_level=replica -c max_wal_senders=10
       -c max_replication_slots=10 -c hot_standby=on
     ports:
-      - "5432:5432"
+      - "5440:5432"
     volumes:
       - primary-data:/var/lib/postgresql/data
       - ./infra/postgres/primary-init.sh:/docker-entrypoint-initdb.d/00-replication.sh:ro
@@ -30,7 +30,7 @@ services:
       REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:-replicator_dev}
     entrypoint: ["/bin/bash", "/replica-entrypoint.sh"]
     ports:
-      - "5433:5432"
+      - "5441:5432"
     volumes:
       - replica-data:/var/lib/postgresql/data
       - ./infra/postgres/replica-entrypoint.sh:/replica-entrypoint.sh:ro
