@@ -1,0 +1,37 @@
+scope: openrole
+namespace: /db/
+
+restapi:
+  listen: 0.0.0.0:8008
+
+bootstrap:
+  dcs:
+    ttl: 15
+    loop_wait: 3
+    retry_timeout: 4
+    maximum_lag_on_failover: 1048576
+    synchronous_mode: false
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+      parameters:
+        wal_level: replica
+        hot_standby: "on"
+        max_wal_senders: 10
+        max_replication_slots: 10
+        wal_log_hints: "on"
+        shared_buffers: 128MB
+        archive_mode: "on"
+        archive_command: "test ! -f /archive/%f && cp %p /archive/%f"
+  initdb:
+    - encoding: UTF8
+    - data-checksums
+  pg_hba:
+    - host replication replicator all scram-sha-256
+    - host all all all scram-sha-256
+  post_bootstrap: /post_bootstrap.sh
+
+postgresql:
+  pgpass: /tmp/pgpass
+  basebackup:
+    - checkpoint: fast
