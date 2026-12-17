@@ -1,0 +1,8 @@
+{
+  "keys": 20000,
+  "moved_going_from_3_to_4_shards": {
+    "hash_mod_n": 0.746,
+    "hash_bucket_directory": 0.248,
+    "range_on_first_hex_digit": 0.559
+  }
+}
