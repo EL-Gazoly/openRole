@@ -1,0 +1,108 @@
+{
+  "listing.published": {
+    "type": "object",
+    "required": ["listing_id", "employer_id", "employer_email", "title", "description", "country", "category"],
+    "properties": {
+      "listing_id": {"type": "string", "format": "uuid"},
+      "employer_id": {"type": "string", "format": "uuid"},
+      "employer_email": {"type": "string"},
+      "title": {"type": "string"},
+      "description": {"type": "string"},
+      "country": {"type": "string", "minLength": 2, "maxLength": 2},
+      "city": {"type": ["string", "null"]},
+      "seniority": {"type": "string"},
+      "category": {"type": "string"},
+      "published_at": {"type": "string"}
+    }
+  },
+  "application.submitted": {
+    "type": "object",
+    "required": ["application_id", "listing_id", "applicant_id", "resume_id"],
+    "properties": {
+      "application_id": {"type": "string", "format": "uuid"},
+      "listing_id": {"type": "string", "format": "uuid"},
+      "applicant_id": {"type": "string", "format": "uuid"},
+      "resume_id": {"type": "string", "format": "uuid"}
+    }
+  },
+  "resume.parsed": {
+    "type": "object",
+    "required": ["application_id", "listing_id", "applicant_id", "resume_id", "text"],
+    "properties": {
+      "application_id": {"type": "string", "format": "uuid"},
+      "listing_id": {"type": "string", "format": "uuid"},
+      "applicant_id": {"type": "string", "format": "uuid"},
+      "resume_id": {"type": "string", "format": "uuid"},
+      "text": {"type": "string"}
+    }
+  },
+  "resume.embedded": {
+    "type": "object",
+    "required": ["application_id", "listing_id", "applicant_id", "resume_id"],
+    "properties": {
+      "application_id": {"type": "string", "format": "uuid"},
+      "listing_id": {"type": "string", "format": "uuid"},
+      "applicant_id": {"type": "string", "format": "uuid"},
+      "resume_id": {"type": "string", "format": "uuid"}
+    }
+  },
+  "application.scored": {
+    "type": "object",
+    "required": ["application_id", "listing_id", "applicant_id", "score"],
+    "properties": {
+      "application_id": {"type": "string", "format": "uuid"},
+      "listing_id": {"type": "string", "format": "uuid"},
+      "applicant_id": {"type": "string", "format": "uuid"},
+      "score": {"type": "number", "minimum": 0, "maximum": 1}
+    }
+  },
+  "employer.notify": {
+    "type": "object",
+    "required": ["application_id", "employer_email", "listing_title", "score"],
+    "properties": {
+      "application_id": {"type": "string", "format": "uuid"},
+      "employer_email": {"type": "string"},
+      "listing_title": {"type": "string"},
+      "score": {"type": "number"}
+    }
+  },
+  "notification.sent": {
+    "type": "object",
+    "required": ["application_id", "kind"],
+    "properties": {
+      "application_id": {"type": "string", "format": "uuid"},
+      "kind": {"type": "string"}
+    }
+  },
+  "application.compensated": {
+    "type": "object",
+    "required": ["application_id", "listing_id", "applicant_id", "applicant_email", "resume_id", "reason"],
+    "properties": {
+      "application_id": {"type": "string", "format": "uuid"},
+      "listing_id": {"type": "string", "format": "uuid"},
+      "applicant_id": {"type": "string", "format": "uuid"},
+      "applicant_email": {"type": "string"},
+      "resume_id": {"type": "string", "format": "uuid"},
+      "reason": {"type": "string"}
+    }
+  },
+  "saga.step.failed": {
+    "type": "object",
+    "required": ["application_id", "step", "error", "attempts"],
+    "properties": {
+      "application_id": {"type": "string", "format": "uuid"},
+      "step": {"type": "string"},
+      "error": {"type": "string"},
+      "attempts": {"type": "integer"},
+      "first_failed_at": {"type": "string"}
+    }
+  },
+  "job.viewed": {
+    "type": "object",
+    "required": ["listing_id"],
+    "properties": {
+      "listing_id": {"type": "string", "format": "uuid"},
+      "viewer_id": {"type": ["string", "null"]}
+    }
+  }
+}

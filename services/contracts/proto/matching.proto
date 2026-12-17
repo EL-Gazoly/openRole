@@ -1,0 +1,21 @@
+syntax = "proto3";
+package openrole.matching;
+
+service Matching {
+  rpc ScoreListings(ScoreListingsRequest) returns (ScoreListingsResponse);
+}
+
+message ScoreListingsRequest {
+  string applicant_id = 1;
+  repeated string listing_ids = 2;
+}
+
+message ListingScore {
+  string listing_id = 1;
+  double score = 2;
+}
+
+message ScoreListingsResponse {
+  repeated ListingScore scores = 1;
+  bool has_profile = 2;
+}

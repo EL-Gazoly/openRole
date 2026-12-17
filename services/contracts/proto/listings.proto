@@ -1,0 +1,18 @@
+syntax = "proto3";
+package openrole.listings;
+
+service Listings {
+  rpc GetListing(GetListingRequest) returns (Listing);
+}
+
+message GetListingRequest {
+  string listing_id = 1;
+}
+
+message Listing {
+  string id = 1;
+  string employer_id = 2;
+  string employer_email = 3;
+  string title = 4;
+  string status = 5;
+}

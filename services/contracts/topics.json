@@ -1,0 +1,12 @@
+{
+  "listing.published": {"partitions": 3, "groups": ["search-indexer", "matching-listing-vectors", "notifications-alerts"]},
+  "application.submitted": {"partitions": 3, "groups": ["ingestion-parser"]},
+  "resume.parsed": {"partitions": 3, "groups": ["matching-embed"]},
+  "resume.embedded": {"partitions": 3, "groups": ["matching-score"]},
+  "application.scored": {"partitions": 3, "groups": ["applications-saga"]},
+  "employer.notify": {"partitions": 3, "groups": ["notifications-employer"]},
+  "notification.sent": {"partitions": 3, "groups": ["applications-complete"]},
+  "application.compensated": {"partitions": 3, "groups": ["matching-cleanup", "notifications-applicant"]},
+  "saga.step.failed": {"partitions": 3, "groups": ["applications-compensator"]},
+  "job.viewed": {"partitions": 6, "groups": ["search-view-counter"], "retry": false}
+}

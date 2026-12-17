@@ -1,0 +1,17 @@
+syntax = "proto3";
+package openrole.ingestion;
+
+service Ingestion {
+  rpc GetResume(GetResumeRequest) returns (Resume);
+}
+
+message GetResumeRequest {
+  string resume_id = 1;
+}
+
+message Resume {
+  string id = 1;
+  string applicant_id = 2;
+  string filename = 3;
+  string parse_status = 4;
+}
