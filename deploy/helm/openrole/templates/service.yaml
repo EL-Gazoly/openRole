@@ -1,0 +1,46 @@
+{{- range $name, $raw := .Values.workloads }}
+{{- $w := include "openrole.workload" (dict "root" $ "w" $raw) | fromYaml }}
+{{- $ctx := dict "root" $ "name" $name "w" $w }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "openrole.labels" $ctx | nindent 4 }}
+spec:
+  {{- if $w.nodePort }}
+  type: NodePort
+  {{- end }}
+  selector:
+    app.kubernetes.io/name: {{ $name }}
+  ports:
+    - name: http
+      port: {{ $w.http }}
+      targetPort: http
+      {{- if $w.nodePort }}
+      nodePort: {{ $w.nodePort }}
+      {{- end }}
+    {{- if $w.grpc }}
+    - name: grpc
+      port: {{ $w.grpc }}
+      targetPort: grpc
+    {{- end }}
+{{- if $w.grpc }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}-grpc
+  labels:
+    {{- include "openrole.labels" $ctx | nindent 4 }}
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: {{ $name }}
+  ports:
+    - name: grpc
+      port: {{ $w.grpc }}
+      targetPort: grpc
+{{- end }}
+{{- end }}

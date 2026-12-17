@@ -1,0 +1,93 @@
+image:
+  repository: openrole
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+# Datastores run outside the cluster (Docker Compose, joined to the kind network).
+postgres:
+  host: postgres-services
+  port: 5432
+  user: openrole
+  password: openrole_dev
+kafkaBrokers: kafka-1:9092,kafka-2:9092,kafka-3:9092
+
+# Only used when a workload sets `monolithDb: true`.
+monolithDatabase: openrole
+
+shutdownDrainMs: 5000
+terminationGracePeriodSeconds: 30
+
+defaults:
+  replicas: 1
+  resources:
+    requests: { cpu: 50m, memory: 96Mi }
+    limits: { cpu: 500m, memory: 192Mi }
+  probes:
+    liveness: /healthz
+    readiness: /readyz
+  hpa:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 4
+    targetCPUUtilizationPercentage: 60
+
+workloads:
+  listings:
+    http: 4101
+    grpc: 5101
+    nodePort: 30101
+    databases: [listings_db]
+    hpa: { enabled: true, minReplicas: 2 }
+  search:
+    http: 4102
+    nodePort: 30102
+    databases: [search_db]
+    env:
+      MATCHING_ADDR: matching-grpc:5104
+    hpa: { enabled: true, minReplicas: 2 }
+  applications:
+    http: 4103
+    nodePort: 30103
+    databases: [applications_db]
+    env:
+      LISTINGS_ADDR: listings-grpc:5101
+      INGESTION_ADDR: ingestion-grpc:5105
+    hpa: { enabled: true, minReplicas: 2 }
+  matching:
+    http: 4104
+    grpc: 5104
+    databases: [matching_db]
+    hpa: { enabled: true }
+  ingestion:
+    http: 4105
+    grpc: 5105
+    nodePort: 30105
+    databases: [ingestion_db]
+    hpa: { enabled: true, minReplicas: 2 }
+  notifications:
+    http: 4106
+    nodePort: 30106
+    databases: [notifications_db]
+  api:
+    image: api
+    http: 4000
+    nodePort: 30000
+    monolithDb: true
+    probes:
+      liveness: /health
+      readiness: /health/ready
+    resources:
+      requests: { cpu: 50m, memory: 96Mi }
+      limits: { cpu: 500m, memory: 192Mi }
+  web:
+    image: web
+    http: 3000
+    nodePort: 30300
+    env:
+      API_URL: http://api:4000
+    probes:
+      liveness: /api/health
+      readiness: /api/health
+    resources:
+      requests: { cpu: 50m, memory: 128Mi }
+      limits: { cpu: 500m, memory: 256Mi }

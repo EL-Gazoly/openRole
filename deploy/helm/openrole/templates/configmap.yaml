@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openrole-config
+  labels:
+    app.kubernetes.io/part-of: openrole
+data:
+  KAFKA_BROKERS: {{ .Values.kafkaBrokers | quote }}
+  SHUTDOWN_DRAIN_MS: {{ .Values.shutdownDrainMs | quote }}

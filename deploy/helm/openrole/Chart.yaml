@@ -1,0 +1,6 @@
+apiVersion: v2
+name: openrole
+description: Openrole services, API and web, one chart with per-workload values
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

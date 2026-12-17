@@ -1,0 +1,29 @@
+{{- range $name, $raw := .Values.workloads }}
+{{- $w := include "openrole.workload" (dict "root" $ "w" $raw) | fromYaml }}
+{{- if $w.hpa.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/part-of: openrole
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $name }}
+  minReplicas: {{ $w.hpa.minReplicas }}
+  maxReplicas: {{ $w.hpa.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ $w.hpa.targetCPUUtilizationPercentage }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60
+{{- end }}
+{{- end }}
