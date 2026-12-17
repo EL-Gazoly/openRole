@@ -1,2 +1,7 @@
+# Claude / AI tooling (local only)
 .claude/
+CLAUDE.md
+CLAUDE.local.md
+.claude.json
+.mcp.json
 graphify-out/
