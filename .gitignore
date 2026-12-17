@@ -5,3 +5,9 @@ CLAUDE.local.md
 .claude.json
 .mcp.json
 graphify-out/
+node_modules/
+dist/
+.next/
+.env
+.env.*
+!.env.example
