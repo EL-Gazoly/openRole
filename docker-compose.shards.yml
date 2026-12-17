@@ -1,0 +1,61 @@
+# Sharding lab: three application-level shards and one single-node baseline with the same schema.
+name: openrole-shards
+
+services:
+  shard0:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: openrole
+      POSTGRES_PASSWORD: openrole_dev
+      POSTGRES_DB: openrole
+    command: postgres -c shared_buffers=128MB
+    ports:
+      - "5460:5432"
+    volumes:
+      - ./db/shard/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - shard0-data:/var/lib/postgresql/data
+
+  shard1:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: openrole
+      POSTGRES_PASSWORD: openrole_dev
+      POSTGRES_DB: openrole
+    command: postgres -c shared_buffers=128MB
+    ports:
+      - "5461:5432"
+    volumes:
+      - ./db/shard/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - shard1-data:/var/lib/postgresql/data
+
+  shard2:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: openrole
+      POSTGRES_PASSWORD: openrole_dev
+      POSTGRES_DB: openrole
+    command: postgres -c shared_buffers=128MB
+    ports:
+      - "5462:5432"
+    volumes:
+      - ./db/shard/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - shard2-data:/var/lib/postgresql/data
+
+  single:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: openrole
+      POSTGRES_PASSWORD: openrole_dev
+      POSTGRES_DB: openrole
+    command: postgres -c shared_buffers=128MB
+    ports:
+      - "5463:5432"
+    volumes:
+      - ./db/shard/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - single-data:/var/lib/postgresql/data
+
+volumes:
+  shard0-data:
+  shard1-data:
+  shard2-data:
+  single-data:
