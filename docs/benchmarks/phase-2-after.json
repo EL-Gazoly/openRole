@@ -1,0 +1,62 @@
+{
+  "label": "after-partitioning",
+  "runs": 5,
+  "results": [
+    {
+      "query": "browse latest published",
+      "median_ms": 0.03,
+      "buffers": 30,
+      "partitions_scanned": 22,
+      "plan_nodes": "Limit > Merge Append > Index Scan(listings_2025_06_published_at_idx) > Index Scan(listings_2025_07_published_at_idx)"
+    },
+    {
+      "query": "browse category + country",
+      "median_ms": 1.48,
+      "buffers": 1835,
+      "partitions_scanned": 22,
+      "plan_nodes": "Limit > Merge Append > Index Scan(listings_2025_06_category_id_published_at_idx) > Index Scan(listings_2025_07_category_id_published_at_idx)"
+    },
+    {
+      "query": "full-text search",
+      "median_ms": 33.55,
+      "buffers": 32708,
+      "partitions_scanned": 22,
+      "plan_nodes": "Limit > Merge Append > Index Scan(listings_2025_06_published_at_idx) > Index Scan(listings_2025_07_published_at_idx)"
+    },
+    {
+      "query": "employer dashboard",
+      "median_ms": 0.4,
+      "buffers": 136,
+      "partitions_scanned": 22,
+      "plan_nodes": "Limit > Sort > Append > Bitmap Heap Scan"
+    },
+    {
+      "query": "applications for one listing",
+      "median_ms": 0.04,
+      "buffers": 57,
+      "partitions_scanned": 22,
+      "plan_nodes": "Append > Index Scan(applications_2025_06_listing_id_status_idx) > Index Scan(applications_2025_07_listing_id_status_idx) > Index Scan(applications_2025_08_listing_id_status_idx)"
+    },
+    {
+      "query": "applicant history",
+      "median_ms": 0.06,
+      "buffers": 82,
+      "partitions_scanned": 22,
+      "plan_nodes": "Limit > Merge Append > Index Scan(applications_2025_06_applicant_id_created_at_idx) > Index Scan(applications_2025_07_applicant_id_created_at_idx)"
+    },
+    {
+      "query": "applications in last 30 days by status",
+      "median_ms": 15.4,
+      "buffers": 3532,
+      "partitions_scanned": 5,
+      "plan_nodes": "Aggregate > Gather Merge > Sort > Append"
+    },
+    {
+      "query": "expiry sweep",
+      "median_ms": 1.24,
+      "buffers": 655,
+      "partitions_scanned": 22,
+      "plan_nodes": "Append > Index Scan(listings_2025_06_seniority_published_at_idx) > Index Scan(listings_2025_07_seniority_published_at_idx) > Index Scan(listings_2025_08_seniority_published_at_idx)"
+    }
+  ]
+}
