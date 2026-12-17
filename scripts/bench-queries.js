@@ -57,7 +57,7 @@ function queries(p) {
     },
     {
       name: 'expiry sweep',
-      sql: `SELECT id FROM listings WHERE status = 'published' AND expires_at < now() + interval '1 day'`,
+      sql: `SELECT id FROM listings WHERE status = 'published' AND expires_at < now() + interval '3 days'`,
     },
   ];
 }

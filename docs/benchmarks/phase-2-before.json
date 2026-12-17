@@ -1,0 +1,62 @@
+{
+  "label": "before-partitioning",
+  "runs": 5,
+  "results": [
+    {
+      "query": "browse latest published",
+      "median_ms": 0.01,
+      "buffers": 21,
+      "partitions_scanned": 0,
+      "plan_nodes": "Limit > Index Scan(listings_published_idx)"
+    },
+    {
+      "query": "browse category + country",
+      "median_ms": 0.71,
+      "buffers": 3603,
+      "partitions_scanned": 0,
+      "plan_nodes": "Limit > Index Scan(listings_category_published_idx)"
+    },
+    {
+      "query": "full-text search",
+      "median_ms": 8.95,
+      "buffers": 395,
+      "partitions_scanned": 0,
+      "plan_nodes": "Limit > Sort > Bitmap Heap Scan > BitmapAnd"
+    },
+    {
+      "query": "employer dashboard",
+      "median_ms": 0.19,
+      "buffers": 83,
+      "partitions_scanned": 0,
+      "plan_nodes": "Limit > Sort > Bitmap Heap Scan > Bitmap Index Scan(listings_employer_idx)"
+    },
+    {
+      "query": "applications for one listing",
+      "median_ms": 0.01,
+      "buffers": 4,
+      "partitions_scanned": 0,
+      "plan_nodes": "Index Scan(applications_listing_status_idx)"
+    },
+    {
+      "query": "applicant history",
+      "median_ms": 0.01,
+      "buffers": 15,
+      "partitions_scanned": 0,
+      "plan_nodes": "Limit > Index Scan(applications_applicant_idx)"
+    },
+    {
+      "query": "applications in last 30 days by status",
+      "median_ms": 85.64,
+      "buffers": 40833,
+      "partitions_scanned": 0,
+      "plan_nodes": "Aggregate > Gather Merge > Sort > Seq Scan"
+    },
+    {
+      "query": "expiry sweep",
+      "median_ms": 378.47,
+      "buffers": 153989,
+      "partitions_scanned": 0,
+      "plan_nodes": "Gather > Seq Scan"
+    }
+  ]
+}
