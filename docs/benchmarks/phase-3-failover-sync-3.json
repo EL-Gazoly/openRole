@@ -1,0 +1,16 @@
+{
+  "label": "sync",
+  "workers": 8,
+  "killed": "patroni1",
+  "new_leader": "patroni3",
+  "acknowledged_writes": 71862,
+  "acknowledged_before_kill": 19555,
+  "rows_on_new_primary": 71862,
+  "acknowledged_writes_lost": 0,
+  "client_errors": 1064,
+  "write_outage_ms": 18348,
+  "distinct_error_messages": [
+    "Connection terminated unexpectedly",
+    "Connection terminated due to connection timeout"
+  ]
+}
