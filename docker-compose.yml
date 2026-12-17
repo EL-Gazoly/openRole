@@ -1,0 +1,40 @@
+# Local dev stack. Phase 1: Postgres primary + one streaming read replica.
+services:
+  postgres-primary:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: openrole
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openrole_dev}
+      POSTGRES_DB: openrole
+      REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:-replicator_dev}
+    command: >
+      postgres -c wal_level=replica -c max_wal_senders=10
+      -c max_replication_slots=10 -c hot_standby=on
+    ports:
+      - "5432:5432"
+    volumes:
+      - primary-data:/var/lib/postgresql/data
+      - ./infra/postgres/primary-init.sh:/docker-entrypoint-initdb.d/00-replication.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openrole -d openrole"]
+      interval: 5s
+      retries: 10
+
+  postgres-replica:
+    image: postgres:17
+    depends_on:
+      postgres-primary:
+        condition: service_healthy
+    environment:
+      POSTGRES_USER: openrole
+      REPLICATION_PASSWORD: ${REPLICATION_PASSWORD:-replicator_dev}
+    entrypoint: ["/bin/bash", "/replica-entrypoint.sh"]
+    ports:
+      - "5433:5432"
+    volumes:
+      - replica-data:/var/lib/postgresql/data
+      - ./infra/postgres/replica-entrypoint.sh:/replica-entrypoint.sh:ro
+
+volumes:
+  primary-data:
+  replica-data:
