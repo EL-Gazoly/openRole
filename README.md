@@ -2,7 +2,7 @@
 
 A job board built to practice backend and infrastructure work: replication, partitioning, failover, messaging, Kubernetes and observability. Work is split into phases, each with a decision log in `docs/decisions/`.
 
-Status: Phase 4 done (sharding by employer, application-level and Citus). Next: Phase 5, microservices and messaging.
+Status: Phase 5 done (six services, gRPC, Kafka with outbox, retry and dead-letter topics, apply saga). Next: Phase 6.
 
 ## Run locally
 
@@ -48,13 +48,29 @@ node scripts/bench-shards.js app
 
 The Citus variant is in `docker-compose.citus.yml` (amd64 image, runs emulated on Apple silicon).
 
+Phase 5 services (stop the other labs first; needs about 1.5 GB of Docker memory):
+
+```bash
+docker compose -f docker-compose.services.yml up -d
+./scripts/services-migrate.sh
+(cd services && npm install && npm run build && node dist/tools/create-topics.js)
+ENABLE_FAULTS=1 ./scripts/services-run.sh start
+node scripts/phase5/smoke.js
+node scripts/phase5/failure-tests.js poison
+scripts/phase5/load-test.sh 2
+```
+
+`ENABLE_FAULTS=1` turns on the test hooks used by the failure tests (poison and flaky resumes, a bouncing mailbox). Leave it off for load tests. The load test runs k6 from the `grafana/k6` Docker image.
+
 ## Layout
 
 - `apps/api`: NestJS API
 - `apps/web`: Next.js frontend
+- `services`: Phase 5 microservices, event and gRPC contracts, per-service tables
 - `db`: migrations and seed data
 - `infra`: Postgres replication and Patroni setup
 - `scripts`: migration, seed, benchmark and replication lag scripts
 - `docs/decisions`: decision log per phase
 - `docs/benchmarks`: raw benchmark output
+- `docs/interviews`: interview summary per phase
 - `docs/failures`: failure write-ups
