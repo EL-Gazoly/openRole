@@ -142,7 +142,7 @@ async function main() {
     pool,
     handler: async ({ client, event }) => {
       const p = event.payload;
-      await log(client, p.application_id, 'step_failed', `${p.step}: ${p.error}`);
+      await log(client, p.application_id, 'step_failed', JSON.stringify({ step: p.step, error: p.error, attempts: p.attempts, first_failed_at: p.first_failed_at }));
       await compensate(client, p.application_id, `step ${p.step} failed after ${p.attempts} attempts`);
     },
   });

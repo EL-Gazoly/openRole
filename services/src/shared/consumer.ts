@@ -59,7 +59,7 @@ export async function runConsumer(o: ConsumerOpts): Promise<() => Promise<void>>
     try {
       appId = JSON.parse(raw).payload?.application_id;
     } catch {}
-    if (appId) {
+    if (appId && /^[0-9a-f-]{36}$/i.test(appId)) {
       const ev = envelope('saga.step.failed', {
         application_id: appId,
         step: o.group,
