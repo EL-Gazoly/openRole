@@ -2,7 +2,7 @@
 
 A job board built to practice backend and infrastructure work: replication, partitioning, failover, messaging, Kubernetes and observability. Work is split into phases, each with a decision log in `docs/decisions/`.
 
-Status: Phase 3 done (Patroni failover lab, backups and point-in-time recovery). Next: Phase 4, sharding.
+Status: Phase 4 done (sharding by employer, application-level and Citus). Next: Phase 5, microservices and messaging.
 
 ## Run locally
 
@@ -37,6 +37,16 @@ node scripts/failover-test.js async 8
 ```
 
 Writes go to `localhost:5450`, reads to `localhost:5451`.
+
+Sharding lab (three shards plus a single-node baseline on ports 5460 to 5463):
+
+```bash
+docker compose -f docker-compose.shards.yml up -d
+node scripts/seed-shards.js app,single
+node scripts/bench-shards.js app
+```
+
+The Citus variant is in `docker-compose.citus.yml` (amd64 image, runs emulated on Apple silicon).
 
 ## Layout
 
