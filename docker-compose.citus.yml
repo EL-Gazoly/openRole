@@ -1,0 +1,32 @@
+# Citus lab: one coordinator and two workers. The image is amd64 only, so on Apple silicon it runs emulated.
+name: openrole-citus
+
+x-citus: &citus
+  image: citusdata/citus:12.1
+  platform: linux/amd64
+  environment:
+    POSTGRES_USER: openrole
+    POSTGRES_PASSWORD: openrole_dev
+    POSTGRES_DB: openrole
+    POSTGRES_HOST_AUTH_METHOD: trust
+
+services:
+  coordinator:
+    <<: *citus
+    ports:
+      - "5470:5432"
+    volumes:
+      - coordinator-data:/var/lib/postgresql/data
+  worker1:
+    <<: *citus
+    volumes:
+      - worker1-data:/var/lib/postgresql/data
+  worker2:
+    <<: *citus
+    volumes:
+      - worker2-data:/var/lib/postgresql/data
+
+volumes:
+  coordinator-data:
+  worker1-data:
+  worker2-data:
