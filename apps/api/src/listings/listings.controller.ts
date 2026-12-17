@@ -1,4 +1,6 @@
-import { Body, Controller, Get, Inject, NotFoundException, Param, Post, Query } from '@nestjs/common';
+import {
+  Body, ConflictException, Controller, Get, Inject, NotFoundException, Param, Post, Query,
+} from '@nestjs/common';
 import { Pool } from 'pg';
 import { PRIMARY, REPLICA } from '../db/db.module';
 
@@ -60,6 +62,7 @@ export class ListingsController {
     if (!rows[0]) throw new NotFoundException();
     return rows[0];
   }
+
   @Post()
   async create(
     @Body()
@@ -68,14 +71,29 @@ export class ListingsController {
       description: string; seniority: string; country: string; city?: string;
     },
   ) {
-    const { rows } = await this.primary.query(
-      `INSERT INTO listings (employer_id, category_id, created_by, title, slug, description,
-                             seniority, country, city, status)
-       VALUES ($1,$2,$3,$4,$5,$6,$7::seniority,$8,$9,'pending_review')
-       RETURNING id, status`,
-      [b.employerId, b.categoryId, b.createdBy, b.title, b.slug, b.description,
-       b.seniority, b.country, b.city ?? null],
-    );
-    return rows[0];
+    const client = await this.primary.connect();
+    try {
+      await client.query('BEGIN');
+      const { rows } = await client.query(
+        `INSERT INTO listings (employer_id, category_id, created_by, title, slug, description,
+                               seniority, country, city, status)
+         VALUES ($1,$2,$3,$4,$5,$6,$7::seniority,$8,$9,'pending_review')
+         RETURNING id, status`,
+        [b.employerId, b.categoryId, b.createdBy, b.title, b.slug, b.description,
+         b.seniority, b.country, b.city ?? null],
+      );
+      await client.query(
+        `INSERT INTO listing_slugs (employer_id, slug, listing_id) VALUES ($1, $2, $3)`,
+        [b.employerId, b.slug, rows[0].id],
+      );
+      await client.query('COMMIT');
+      return rows[0];
+    } catch (err: any) {
+      await client.query('ROLLBACK');
+      if (err.code === '23505') throw new ConflictException('slug already used by this employer');
+      throw err;
+    } finally {
+      client.release();
+    }
   }
 }
