@@ -20,7 +20,7 @@ terminationGracePeriodSeconds: 30
 defaults:
   replicas: 1
   resources:
-    requests: { cpu: 50m, memory: 96Mi }
+    requests: { cpu: 100m, memory: 96Mi }
     limits: { cpu: 500m, memory: 192Mi }
   probes:
     liveness: /healthz
@@ -29,7 +29,7 @@ defaults:
     enabled: false
     minReplicas: 1
     maxReplicas: 4
-    targetCPUUtilizationPercentage: 60
+    targetCPUUtilizationPercentage: 70
 
 workloads:
   listings:
