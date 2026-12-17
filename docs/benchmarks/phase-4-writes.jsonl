@@ -1,0 +1,3 @@
+{"mode":"single","workers":16,"seconds":15,"inserts":179131,"failed":0,"inserts_per_second":11942}
+{"mode":"app","workers":16,"seconds":15,"inserts":269707,"failed":0,"inserts_per_second":17980}
+{"mode":"citus","workers":16,"seconds":15,"inserts":100194,"failed":0,"inserts_per_second":6680}
