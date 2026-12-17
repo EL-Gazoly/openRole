@@ -1,0 +1,27 @@
+{
+  "name": "@openrole/services",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start:listings": "node dist/listings/main.js",
+    "start:search": "node dist/search/main.js",
+    "start:matching": "node dist/matching/main.js",
+    "start:ingestion": "node dist/ingestion/main.js",
+    "start:applications": "node dist/applications/main.js",
+    "start:notifications": "node dist/notifications/main.js"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}
