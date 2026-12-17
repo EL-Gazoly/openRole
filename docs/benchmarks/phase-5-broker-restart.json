@@ -1,0 +1,77 @@
+{
+  "stoppedBroker": 3,
+  "acks": "all",
+  "minInsyncReplicas": 2,
+  "replicationFactor": 3,
+  "producedAcked": 41545,
+  "sendFailures": 0,
+  "ackedButMissingAfterRestart": 0,
+  "duplicatesInLog": 0,
+  "failedButPresent": 0,
+  "leadersBeforeStop": [
+    {
+      "partition": 2,
+      "leader": 3
+    },
+    {
+      "partition": 0,
+      "leader": 1
+    },
+    {
+      "partition": 1,
+      "leader": 3
+    }
+  ],
+  "timeline": [
+    {
+      "tSec": 8,
+      "event": "before stop",
+      "acked": 8388,
+      "failed": 0
+    },
+    {
+      "tSec": 9.2,
+      "event": "broker 3 stopped",
+      "acked": 8389,
+      "failed": 0
+    },
+    {
+      "tSec": 21.2,
+      "event": "broker 3 down for 12s",
+      "acked": 25388,
+      "failed": 0
+    },
+    {
+      "tSec": 21.3,
+      "event": "broker 3 started",
+      "acked": 25388,
+      "failed": 0
+    },
+    {
+      "tSec": 36.3,
+      "event": "after restart",
+      "acked": 41544,
+      "failed": 0
+    }
+  ],
+  "partitionsAfter": [
+    {
+      "partition": 0,
+      "leader": 1,
+      "replicas": 3,
+      "isr": 3
+    },
+    {
+      "partition": 2,
+      "leader": 1,
+      "replicas": 3,
+      "isr": 3
+    },
+    {
+      "partition": 1,
+      "leader": 2,
+      "replicas": 3,
+      "isr": 3
+    }
+  ]
+}

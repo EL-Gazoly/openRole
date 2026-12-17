@@ -1,0 +1,19 @@
+{
+  "pairs": 100,
+  "requestsPerPair": 10,
+  "totalRequests": 1000,
+  "wallMs": 342,
+  "httpStatusCounts": {
+    "200": 216,
+    "202": 100,
+    "409": 684
+  },
+  "applicationRows": 100,
+  "pairsWithMoreThanOneApplication": 0,
+  "applicationKeyRows": 100,
+  "statusCounts": {
+    "submitted": 100
+  },
+  "employerEmails": 100,
+  "employerEmailsDuplicated": 0
+}

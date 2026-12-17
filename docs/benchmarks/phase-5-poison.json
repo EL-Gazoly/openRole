@@ -1,0 +1,43 @@
+{
+  "parseFailure": [
+    {
+      "applicationId": "e7f13970-9530-4124-bfd8-a980b01d9908",
+      "createdToCompensatedMs": 7090,
+      "firstFailureToCompensatedMs": 7041
+    },
+    {
+      "applicationId": "1f114b54-318d-495a-8639-c0e6e0383be1",
+      "createdToCompensatedMs": 7077,
+      "firstFailureToCompensatedMs": 7029
+    },
+    {
+      "applicationId": "80d58190-11a4-438e-aa8e-3072f4f0f97d",
+      "createdToCompensatedMs": 7139,
+      "firstFailureToCompensatedMs": 7037
+    }
+  ],
+  "dlqGrewBy": 3,
+  "dlqSample": [
+    {
+      "headers": {
+        "first-failed-at": "2026-12-17T17:56:03.737Z",
+        "error": "unparseable resume",
+        "original-topic": "application.submitted",
+        "attempts": "4",
+        "group": "ingestion-parser"
+      }
+    }
+  ],
+  "duplicateGuardRowsLeftAfterCompensation": 0,
+  "malformedMessagesDeadLettered": 2,
+  "consumerStillHealthyAfterPoison": "submitted",
+  "transientFailure": {
+    "finalStatus": "submitted",
+    "ms": 5169
+  },
+  "notifyStepFailure": {
+    "finalStatus": "failed",
+    "failedStep": "notifications-employer",
+    "firstFailureToCompensatedMs": 7043
+  }
+}

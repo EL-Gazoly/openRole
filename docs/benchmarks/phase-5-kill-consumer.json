@@ -1,0 +1,20 @@
+{
+  "applications": 6,
+  "finalStatuses": [
+    "submitted",
+    "submitted",
+    "submitted",
+    "submitted",
+    "submitted",
+    "submitted"
+  ],
+  "msFromKillToAllSubmitted": 13115,
+  "redeliveredAndDeduped": 3,
+  "parsedEventRows": 6,
+  "parsedEventDuplicates": 0,
+  "emailRows": 6,
+  "emailDuplicates": 0,
+  "scoreRows": 6,
+  "scoreDuplicates": 0,
+  "newDlqMessages": 0
+}

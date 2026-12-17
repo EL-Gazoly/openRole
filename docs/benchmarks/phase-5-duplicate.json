@@ -1,0 +1,20 @@
+{
+  "sameEventRedeliveredTimes": 5,
+  "ingestionDuplicatesSkipped": 5,
+  "parsedEventRows": 1,
+  "parsedEventDuplicates": 0,
+  "emailRows": 1,
+  "emailDuplicates": 0,
+  "scoreRows": 1,
+  "scoreDuplicates": 0,
+  "http": {
+    "firstApply": 202,
+    "sameKeySameBody": {
+      "status": 200,
+      "sameApplicationId": true,
+      "replayed": true
+    },
+    "newKeySameListing": 409,
+    "sameKeyDifferentBody": 422
+  }
+}
