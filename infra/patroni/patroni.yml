@@ -22,7 +22,7 @@ bootstrap:
         wal_log_hints: "on"
         shared_buffers: 128MB
         archive_mode: "on"
-        archive_command: "test ! -f /archive/%f && cp %p /archive/%f"
+        archive_command: "/usr/local/bin/archive.sh %p %f"
   initdb:
     - encoding: UTF8
     - data-checksums
