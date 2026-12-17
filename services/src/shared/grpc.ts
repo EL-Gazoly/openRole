@@ -21,7 +21,9 @@ export function serveGrpc(port: number, svc: grpc.ServiceClientConstructor, impl
 }
 
 export function grpcClient(svc: grpc.ServiceClientConstructor, addr: string): any {
-  return new svc(addr, grpc.credentials.createInsecure());
+  return new svc(addr, grpc.credentials.createInsecure(), {
+    'grpc.service_config': JSON.stringify({ loadBalancingConfig: [{ round_robin: {} }] }),
+  });
 }
 
 export function callUnary<T>(client: any, method: string, req: object, timeoutMs = 2000): Promise<T> {

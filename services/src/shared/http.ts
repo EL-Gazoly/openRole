@@ -27,7 +27,7 @@ export function serveHttp(port: number, routes: Route[]): http.Server {
     };
     try {
       const url = new URL(req.url ?? '/', 'http://x');
-      if (req.method === 'GET' && url.pathname === '/healthz') return send(state.kafkaCrashed ? 503 : 200, { ok: !state.kafkaCrashed });
+      if (req.method === 'GET' && url.pathname === '/healthz') return send(state.kafkaCrashed ? 503 : 200, { ok: !state.kafkaCrashed, version: process.env.APP_VERSION ?? 'dev' });
       if (req.method === 'GET' && url.pathname === '/readyz') {
         const why = await readiness();
         return send(why ? 503 : 200, { ready: !why, ...(why ? { reason: why } : {}) });
