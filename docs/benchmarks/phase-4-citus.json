@@ -1,0 +1,39 @@
+{
+  "mode": "citus",
+  "runs": 50,
+  "dataset": {
+    "bigEmployer": "ef75869b-3c7b-4b46-b35b-90f27d7b75d6",
+    "bigCount": 395,
+    "bigListing": "99f0a433-9199-4283-b536-775029b9d8ea",
+    "medianEmployer": "81ae7263-76eb-49fc-8eca-732900d2ccde",
+    "medianCount": 50,
+    "applicant": "77758b95-aec0-4522-9d59-6b4e2ff5579a"
+  },
+  "results": [
+    {
+      "query": "dashboard",
+      "p50_ms": 0.52,
+      "p95_ms": 0.7
+    },
+    {
+      "query": "listingApps",
+      "p50_ms": 0.37,
+      "p95_ms": 0.42
+    },
+    {
+      "query": "newest",
+      "p50_ms": 2.63,
+      "p95_ms": 3.01
+    },
+    {
+      "query": "byCategory",
+      "p50_ms": 3.11,
+      "p95_ms": 3.45
+    },
+    {
+      "query": "applicantHistory",
+      "p50_ms": 2.07,
+      "p95_ms": 2.24
+    }
+  ]
+}
