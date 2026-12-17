@@ -4,6 +4,7 @@ import { makeKafka, getProducer, envelope } from './kafka';
 import { Envelope, validate, topics } from './events';
 import { RETRY_DELAYS_MS, FAULTS } from './config';
 import { tx, sleep } from './db';
+import { state, onShutdown } from './lifecycle';
 
 export interface Ctx {
   client: PoolClient;
@@ -102,6 +103,9 @@ export async function runConsumer(o: ConsumerOpts): Promise<() => Promise<void>>
   };
 
   const main = kafka.consumer({ groupId: o.group, sessionTimeout: 15000, heartbeatInterval: 3000 });
+  main.on(main.events.CRASH, (e) => {
+    if (!e.payload.restart) state.kafkaCrashed = true;
+  });
   await main.connect();
   await main.subscribe({ topic: o.topic, fromBeginning: true });
   await main.run({
@@ -130,8 +134,10 @@ export async function runConsumer(o: ConsumerOpts): Promise<() => Promise<void>>
       },
     });
   }
-  return async () => {
+  const stop = async () => {
     await main.disconnect();
     await retry?.disconnect();
   };
+  onShutdown(stop);
+  return stop;
 }

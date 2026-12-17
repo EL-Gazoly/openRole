@@ -1,8 +1,11 @@
 import { Pool, PoolClient } from 'pg';
 import { dbUrl } from './config';
+import { pools } from './lifecycle';
 
 export function makePool(db: string, max = 10): Pool {
-  return new Pool({ connectionString: dbUrl(db), max });
+  const pool = new Pool({ connectionString: dbUrl(db), max });
+  pools.push(pool);
+  return pool;
 }
 
 export async function tx<T>(pool: Pool, fn: (c: PoolClient) => Promise<T>): Promise<T> {

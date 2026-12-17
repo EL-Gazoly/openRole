@@ -1,6 +1,7 @@
 import * as grpc from '@grpc/grpc-js';
 import * as loader from '@grpc/proto-loader';
 import path from 'path';
+import { onShutdown } from './lifecycle';
 
 const protoDir = path.join(__dirname, '../../contracts/proto');
 
@@ -13,6 +14,7 @@ export function loadService(file: string, pkg: string, name: string): grpc.Servi
 export function serveGrpc(port: number, svc: grpc.ServiceClientConstructor, impl: grpc.UntypedServiceImplementation): Promise<grpc.Server> {
   const server = new grpc.Server();
   server.addService(svc.service, impl);
+  onShutdown(() => new Promise((r) => server.tryShutdown(() => r(null))));
   return new Promise((resolve, reject) =>
     server.bindAsync(`0.0.0.0:${port}`, grpc.ServerCredentials.createInsecure(), (err) => (err ? reject(err) : resolve(server))),
   );

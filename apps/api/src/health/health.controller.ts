@@ -1,4 +1,4 @@
-import { Controller, Get, Inject } from '@nestjs/common';
+import { Controller, Get, Inject, ServiceUnavailableException } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PRIMARY, REPLICA } from '../db/db.module';
 
@@ -12,6 +12,15 @@ export class HealthController {
   @Get()
   ok() {
     return { status: 'ok' };
+  }
+  @Get('ready')
+  async ready() {
+    try {
+      await Promise.all([this.primary.query('SELECT 1'), this.replica.query('SELECT 1')]);
+    } catch (e) {
+      throw new ServiceUnavailableException((e as Error).message);
+    }
+    return { status: 'ready' };
   }
   @Get('replication')
   async replication() {

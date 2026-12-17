@@ -1,4 +1,5 @@
 import http from 'http';
+import { state, readiness, installShutdown } from './lifecycle';
 
 export interface Req {
   url: URL;
@@ -21,11 +22,16 @@ export class HttpError extends Error {
 export function serveHttp(port: number, routes: Route[]): http.Server {
   const server = http.createServer(async (req, res) => {
     const send = (status: number, body: unknown) => {
-      res.writeHead(status, { 'content-type': 'application/json' });
+      res.writeHead(status, { 'content-type': 'application/json', ...(state.draining ? { connection: 'close' } : {}) });
       res.end(JSON.stringify(body));
     };
     try {
       const url = new URL(req.url ?? '/', 'http://x');
+      if (req.method === 'GET' && url.pathname === '/healthz') return send(state.kafkaCrashed ? 503 : 200, { ok: !state.kafkaCrashed });
+      if (req.method === 'GET' && url.pathname === '/readyz') {
+        const why = await readiness();
+        return send(why ? 503 : 200, { ready: !why, ...(why ? { reason: why } : {}) });
+      }
       const route = routes.find(([m, re]) => m === req.method && re.test(url.pathname));
       if (!route) return send(404, { error: 'not found' });
       let raw = '';
@@ -45,6 +51,13 @@ export function serveHttp(port: number, routes: Route[]): http.Server {
     }
   });
   server.listen(port);
+  installShutdown(
+    () =>
+      new Promise((resolve) => {
+        server.close(() => resolve());
+        server.closeIdleConnections();
+      }),
+  );
   return server;
 }
 
