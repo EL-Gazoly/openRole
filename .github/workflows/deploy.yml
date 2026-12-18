@@ -1,0 +1,116 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io/${{ github.repository_owner }}/openrole
+  TAG: ${{ github.sha }}
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: services/package-lock.json
+
+      - name: Short tag
+        run: echo "SHORT=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Build images
+        run: scripts/k8s/build-images.sh "$SHORT"
+
+      - name: Log in to the registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Push images
+        if: github.ref == 'refs/heads/main'
+        run: |
+          for i in listings search matching ingestion applications notifications api web; do
+            docker tag "openrole/$i:$SHORT" "$REGISTRY/$i:$SHORT"
+            docker push -q "$REGISTRY/$i:$SHORT"
+          done
+
+      - name: Pull the previous build as the stable release
+        id: stable
+        run: |
+          prev=${{ github.event.before }}
+          prev=${prev:0:7}
+          ok=true
+          for i in listings search matching ingestion applications notifications api web; do
+            docker pull -q "$REGISTRY/$i:$prev" >/dev/null 2>&1 || { ok=false; break; }
+            docker tag "$REGISTRY/$i:$prev" "openrole/$i:$prev"
+          done
+          if [ "$ok" = true ]; then echo "tag=$prev" >> "$GITHUB_OUTPUT"; else echo "tag=$SHORT" >> "$GITHUB_OUTPUT"; fi
+          echo "canary=$ok" >> "$GITHUB_OUTPUT"
+
+      - name: Start datastores and apply migrations
+        run: |
+          docker compose -f docker-compose.services.yml up -d --wait
+          ./scripts/services-migrate.sh
+          scripts/k8s/setup-monolith-db.sh
+          (cd services && npm ci && npm run build && node dist/tools/create-topics.js)
+
+      - name: Create the staging cluster and deploy the stable release
+        run: |
+          scripts/k8s/up.sh "${{ steps.stable.outputs.tag }}"
+          for i in listings search matching ingestion applications notifications api web; do
+            kind load docker-image "openrole/$i:$SHORT" --name openrole
+          done
+
+      - name: Smoke test
+        run: (cd services && node ../scripts/phase5/smoke.js)
+
+      - name: Canary the new build
+        if: steps.stable.outputs.canary == 'true'
+        run: node scripts/deploy/canary.js search "$SHORT" --window 30 --out canary.json
+
+      - name: Deploy the new build when there was nothing to canary against
+        if: steps.stable.outputs.canary != 'true'
+        run: helm upgrade openrole deploy/helm/openrole --reuse-values --set image.tag="$SHORT" --wait --timeout 300s
+
+      - name: Smoke test the promoted release
+        run: node scripts/phase5/smoke.js
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canary-result
+          path: canary.json
+          if-no-files-found: ignore
+
+      - name: Cluster state on failure
+        if: failure()
+        run: kubectl get pods -A && kubectl describe pods | tail -80
+
+  production:
+    needs: staging
+    if: github.ref == 'refs/heads/main' && vars.PRODUCTION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy with Helm
+        env:
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+        run: |
+          echo "$KUBECONFIG_B64" | base64 -d > "$RUNNER_TEMP/kubeconfig"
+          export KUBECONFIG="$RUNNER_TEMP/kubeconfig"
+          helm upgrade --install openrole deploy/helm/openrole \
+            --set image.repository="$REGISTRY" --set image.tag="${GITHUB_SHA::7}" \
+            --atomic --timeout 300s
