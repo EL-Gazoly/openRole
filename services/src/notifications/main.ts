@@ -6,6 +6,7 @@ import { runConsumer, stats } from '../shared/consumer';
 import { serveHttp, HttpError } from '../shared/http';
 import { FAULTS } from '../shared/config';
 import { preflight } from '../shared/lifecycle';
+import { log } from '../shared/obs';
 
 const pool = makePool('notifications_db', 20);
 const relay = new OutboxRelay('notifications', pool);
@@ -74,10 +75,10 @@ async function main() {
     ],
   ]);
   relay.start();
-  console.log('notifications up: http 4106');
+  log.info('notifications up', { ports: 'http 4106' });
 }
 
 main().catch((e) => {
-  console.error(e);
+  log.error('fatal', e, { where: 'startup' });
   process.exit(1);
 });

@@ -5,6 +5,7 @@ import { serveHttp } from '../shared/http';
 import { loadService, serveGrpc } from '../shared/grpc';
 import { embed, cosine } from '../shared/embed';
 import { preflight } from '../shared/lifecycle';
+import { log } from '../shared/obs';
 
 const pool = makePool('matching_db', 20);
 const relay = new OutboxRelay('matching', pool);
@@ -95,10 +96,10 @@ async function main() {
 
   serveHttp(4104, [['GET', /^\/stats$/, async () => ({ status: 200, body: { ...stats, relayPublished: relay.published } })]]);
   relay.start();
-  console.log('matching up: http 4104, grpc 5104');
+  log.info('matching up', { ports: 'http 4104, grpc 5104' });
 }
 
 main().catch((e) => {
-  console.error(e);
+  log.error('fatal', e, { where: 'startup' });
   process.exit(1);
 });

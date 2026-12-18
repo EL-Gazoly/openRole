@@ -4,6 +4,7 @@ import { OutboxRelay, enqueue } from '../shared/outbox';
 import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, serveGrpc } from '../shared/grpc';
 import { preflight } from '../shared/lifecycle';
+import { log } from '../shared/obs';
 
 const pool = makePool('listings_db');
 const relay = new OutboxRelay('listings', pool);
@@ -82,10 +83,10 @@ async function main() {
     ],
   ]);
   relay.start();
-  console.log('listings up: http 4101, grpc 5101');
+  log.info('listings up', { ports: 'http 4101, grpc 5101' });
 }
 
 main().catch((e) => {
-  console.error(e);
+  log.error('fatal', e, { where: 'startup' });
   process.exit(1);
 });

@@ -6,6 +6,7 @@ import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, serveGrpc } from '../shared/grpc';
 import { FAULTS } from '../shared/config';
 import { preflight } from '../shared/lifecycle';
+import { log } from '../shared/obs';
 
 const pool = makePool('ingestion_db', 20);
 const relay = new OutboxRelay('ingestion', pool);
@@ -64,10 +65,10 @@ async function main() {
     ],
   ]);
   relay.start();
-  console.log('ingestion up: http 4105, grpc 5105');
+  log.info('ingestion up', { ports: 'http 4105, grpc 5105' });
 }
 
 main().catch((e) => {
-  console.error(e);
+  log.error('fatal', e, { where: 'startup' });
   process.exit(1);
 });

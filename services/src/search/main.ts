@@ -4,6 +4,9 @@ import { makeKafka, envelope } from '../shared/kafka';
 import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, grpcClient, callUnary } from '../shared/grpc';
 import { preflight } from '../shared/lifecycle';
+import { log, injectHeaders, counter } from '../shared/obs';
+
+const rankingFallbacks = counter('search_ranking_fallbacks_total', 'Searches returned unranked because matching failed or timed out');
 
 const pool = makePool('search_db', 20);
 const MATCHING_ADDR = process.env.MATCHING_ADDR ?? 'localhost:5104';
@@ -79,8 +82,10 @@ async function main() {
               rows.sort((a, b) => b.match_score - a.match_score);
               ranked = true;
             }
-          } catch {
+          } catch (e) {
             // matching is down or slow: return the unranked page instead of failing the search
+            rankingFallbacks.inc();
+            log.warn('matching call failed, returning unranked results', { error: (e as Error).message });
           }
         }
         return { status: 200, body: { ranked, results: rows } };
@@ -92,15 +97,15 @@ async function main() {
       async ({ body }) => {
         if (!body?.listing_id || !uuidRe.test(body.listing_id)) throw new HttpError(400, 'listing_id required');
         const ev = envelope('job.viewed', { listing_id: body.listing_id, viewer_id: body.viewer_id ?? null });
-        await viewProducer.send({ topic: 'job.viewed', acks: 1, messages: [{ key: body.listing_id, value: JSON.stringify(ev) }] });
+        await viewProducer.send({ topic: 'job.viewed', acks: 1, messages: [{ key: body.listing_id, value: JSON.stringify(ev), headers: injectHeaders({}) }] });
         return { status: 202, body: { ok: true } };
       },
     ],
   ]);
-  console.log('search up: http 4102');
+  log.info('search up', { ports: 'http 4102' });
 }
 
 main().catch((e) => {
-  console.error(e);
+  log.error('fatal', e, { where: 'startup' });
   process.exit(1);
 });

@@ -6,9 +6,18 @@ import { runConsumer, stats } from '../shared/consumer';
 import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, grpcClient, callUnary } from '../shared/grpc';
 import { preflight } from '../shared/lifecycle';
+import { log as logger, gauge, counter, histogram } from '../shared/obs';
 
 const pool = makePool('applications_db', 30);
 const relay = new OutboxRelay('applications', pool);
+const compensations = counter('saga_compensations_total', 'Applications moved to failed by compensation');
+const completion = histogram('saga_completion_seconds', 'Seconds from application creation to submitted', [], [0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 30, 60]);
+gauge('saga_applications', 'Applications created in the last hour by status', ['status'], async (g) => {
+  const { rows } = await pool.query("SELECT status, count(*)::int AS n FROM applications WHERE created_at > now() - interval '1 hour' GROUP BY status");
+  g.reset();
+  for (const s of ['pending', 'scored', 'submitted', 'failed']) g.set({ status: s }, 0);
+  for (const r of rows) g.set({ status: r.status }, r.n);
+});
 const STEP_DEADLINE_MS = Number(process.env.SAGA_STEP_DEADLINE_MS ?? 15000);
 
 const listings = grpcClient(loadService('listings.proto', 'openrole.listings', 'Listings'), process.env.LISTINGS_ADDR ?? 'localhost:5101');
@@ -24,6 +33,7 @@ async function compensate(c: PoolClient, applicationId: string, reason: string):
   );
   const a = rows[0];
   if (!a) return false;
+  compensations.inc();
   // frees the duplicate guard so the applicant can apply again
   await c.query('DELETE FROM application_keys WHERE application_id = $1', [applicationId]);
   await log(c, applicationId, 'compensated', reason);
@@ -132,8 +142,11 @@ async function main() {
     pool,
     handler: async ({ client, event }) => {
       const id = event.payload.application_id;
-      const r = await client.query("UPDATE applications SET status = 'submitted', step_deadline = NULL WHERE id = $1 AND status = 'scored'", [id]);
-      if (r.rowCount) await log(client, id, 'completed');
+      const r = await client.query("UPDATE applications SET status = 'submitted', step_deadline = NULL WHERE id = $1 AND status = 'scored' RETURNING extract(epoch FROM now() - created_at)::float AS secs", [id]);
+      if (r.rowCount) {
+        completion.observe(r.rows[0].secs);
+        await log(client, id, 'completed');
+      }
     },
   });
 
@@ -162,7 +175,7 @@ async function main() {
           }
         });
       } catch (e) {
-        console.error('watchdog:', (e as Error).message);
+        logger.error('watchdog failed', e, { where: 'watchdog' });
       }
       await sleep(1000);
     }
@@ -196,10 +209,10 @@ async function main() {
     ],
   ]);
   relay.start();
-  console.log('applications up: http 4103');
+  logger.info('applications up', { ports: 'http 4103' });
 }
 
 main().catch((e) => {
-  console.error(e);
+  logger.error('fatal', e, { where: 'startup' });
   process.exit(1);
 });

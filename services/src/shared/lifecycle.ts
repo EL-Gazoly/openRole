@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import { log } from './obs';
 
 export const pools: Pool[] = [];
 export const state = { draining: false, kafkaCrashed: false };
@@ -25,14 +26,14 @@ export function installShutdown(close: () => Promise<void>) {
   const stop = async () => {
     if (state.draining) return;
     state.draining = true;
-    console.log('shutdown: draining');
+    log.info('shutdown: draining');
     const force = setTimeout(() => process.exit(1), 20000);
     force.unref();
     await new Promise((r) => setTimeout(r, drainMs));
     await close();
     await Promise.allSettled(hooks.map((h) => h()));
     await Promise.allSettled(pools.map((p) => p.end()));
-    console.log('shutdown: done');
+    log.info('shutdown: done');
     process.exit(0);
   };
   process.on('SIGTERM', stop);
@@ -50,6 +51,6 @@ export async function preflight(): Promise<void> {
       await new Promise((r) => setTimeout(r, 1000));
     }
   }
-  console.error(`preflight failed, exiting before joining any consumer group: ${last}`);
+  log.error('preflight failed, exiting before joining any consumer group', last, { where: 'preflight' });
   process.exit(1);
 }

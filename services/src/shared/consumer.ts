@@ -5,6 +5,8 @@ import { Envelope, validate, topics } from './events';
 import { RETRY_DELAYS_MS, FAULTS } from './config';
 import { tx, sleep } from './db';
 import { state, onShutdown } from './lifecycle';
+import { SpanKind } from '@opentelemetry/api';
+import { consumerMessages, consumerDuration, observe, log, injectHeaders, contextFromTraceparent, withSpan, headerValue } from './obs';
 
 export interface Ctx {
   client: PoolClient;
@@ -45,17 +47,20 @@ export async function runConsumer(o: ConsumerOpts): Promise<() => Promise<void>>
     };
     if (retryEnabled && attempt < delays.length && !(err as any).fatal) {
       stats.retried++;
+      consumerMessages.inc({ group: o.group, outcome: 'retried' });
       const next = attempt + 1;
-      await send(retryTopic(o.group, next), m.key?.toString() ?? null, raw, {
+      await send(retryTopic(o.group, next), m.key?.toString() ?? null, raw, injectHeaders({
         ...base,
         attempt: String(next),
         'not-before': String(Date.now() + delays[attempt]),
-      });
+      }));
       return;
     }
     if (!retryEnabled) return;
     stats.deadLettered++;
-    await send(dlqTopic(o.group), m.key?.toString() ?? null, raw, { ...base, attempts: String(attempt + 1), group: o.group });
+    consumerMessages.inc({ group: o.group, outcome: 'dead_lettered' });
+    log.error('message dead-lettered', err, { where: 'consumer', group: o.group, attempts: attempt + 1 });
+    await send(dlqTopic(o.group), m.key?.toString() ?? null, raw, injectHeaders({ ...base, attempts: String(attempt + 1), group: o.group }));
     let appId: string | undefined;
     try {
       appId = JSON.parse(raw).payload?.application_id;
@@ -68,11 +73,21 @@ export async function runConsumer(o: ConsumerOpts): Promise<() => Promise<void>>
         attempts: attempt + 1,
         first_failed_at: firstFailedAt,
       });
-      await send('saga.step.failed', appId, JSON.stringify(ev), { 'event-id': ev.id });
+      await send('saga.step.failed', appId, JSON.stringify(ev), injectHeaders({ 'event-id': ev.id }));
     }
   };
 
-  const handle = async (m: Message, attempt: number) => {
+  const handle = (m: Message, attempt: number) =>
+    withSpan(`${o.topic} process`, SpanKind.CONSUMER, contextFromTraceparent(headerValue(m.headers, 'traceparent')), { 'messaging.system': 'kafka', 'messaging.destination.name': o.topic, 'messaging.consumer.group': o.group, attempt }, async () => {
+      const started = process.hrtime.bigint();
+      try {
+        await handleMessage(m, attempt);
+      } finally {
+        observe(consumerDuration, { group: o.group }, started);
+      }
+    });
+
+  const handleMessage = async (m: Message, attempt: number) => {
     const raw = m.value!.toString();
     const hdr = (k: string) => m.headers?.[k]?.toString();
     const firstFailedAt = hdr('first-failed-at') ?? new Date().toISOString();
@@ -90,10 +105,12 @@ export async function runConsumer(o: ConsumerOpts): Promise<() => Promise<void>>
         const r = await client.query('INSERT INTO inbox (consumer_group, event_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [o.group, event.id]);
         if (r.rowCount === 0) {
           stats.duplicates++;
+          consumerMessages.inc({ group: o.group, outcome: 'duplicate' });
           return;
         }
         await o.handler({ client, event, attempt });
         stats.processed++;
+        consumerMessages.inc({ group: o.group, outcome: 'processed' });
       });
     } catch (e) {
       await fail(m, raw, attempt, e as Error, firstFailedAt);
