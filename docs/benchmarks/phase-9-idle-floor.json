@@ -1,0 +1,54 @@
+{
+ "seconds_measured_per_case": 45,
+ "note": "Console output of three invocations of scripts/phase9/idle-floor.js (the script now only writes this file when run without a case filter), measured with ps cputime. The first pg case exited before measuring because the pool closes idle clients after 10 s; it was rerun with a keep-alive timer.",
+ "results": [
+  {
+   "case": "empty process (timer every 1 h)",
+   "millicores": 0
+  },
+  {
+   "case": "http server listening",
+   "millicores": 0
+  },
+  {
+   "case": "grpc-js server listening",
+   "millicores": 0
+  },
+  {
+   "case": "pg pool, one query, then idle (kept alive by a timer)",
+   "millicores": 0
+  },
+  {
+   "case": "kafkajs idempotent producer connected, then idle",
+   "millicores": 31.8
+  },
+  {
+   "case": "kafkajs plain producer connected, then idle",
+   "millicores": 32.4
+  },
+  {
+   "case": "kafkajs plain producer, enforceRequestTimeout false",
+   "millicores": 30.3
+  },
+  {
+   "case": "kafkajs consumer (one group, one topic), enforceRequestTimeout false",
+   "millicores": 34.0
+  },
+  {
+   "case": "kafkajs consumer (one group, one topic), default",
+   "millicores": 35.8
+  }
+ ],
+ "timerCheck": [
+  {
+   "patch": "0 (kafkajs as shipped)",
+   "checkPendingRequestsPerSecond": 859.1,
+   "cpuMillicores": 35.6
+  },
+  {
+   "patch": "1 (skip when nothing pending)",
+   "checkPendingRequestsPerSecond": 0,
+   "cpuMillicores": 1.0
+  }
+ ]
+}

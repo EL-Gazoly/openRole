@@ -1,0 +1,20 @@
+[
+ {
+  "variant": "observability off, kafkajs as shipped, relay poll 100 ms",
+  "service": "matching",
+  "seconds": 45,
+  "millicores": 76.9
+ },
+ {
+  "variant": "observability off, idle timer fix, relay poll 100 ms",
+  "service": "matching",
+  "seconds": 45,
+  "millicores": 16.7
+ },
+ {
+  "variant": "full observability, idle timer fix, relay poll 100 ms",
+  "service": "matching",
+  "seconds": 45,
+  "millicores": 24.7
+ }
+]

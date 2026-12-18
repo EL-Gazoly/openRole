@@ -1,0 +1,26 @@
+[
+ {
+  "variant": "observability off, kafkajs as shipped, relay poll 100 ms",
+  "service": "listings",
+  "seconds": 45,
+  "millicores": 45.1
+ },
+ {
+  "variant": "observability off, idle timer fix, relay poll 100 ms",
+  "service": "listings",
+  "seconds": 45,
+  "millicores": 13.8
+ },
+ {
+  "variant": "full observability, idle timer fix, relay poll 100 ms",
+  "service": "listings",
+  "seconds": 45,
+  "millicores": 20.4
+ },
+ {
+  "variant": "observability off, idle timer fix, relay poll 60000 ms",
+  "service": "listings",
+  "seconds": 45,
+  "millicores": 1.6
+ }
+]

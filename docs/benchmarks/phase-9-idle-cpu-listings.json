@@ -1,0 +1,32 @@
+[
+ {
+  "variant": "observability off, relay poll 100 ms",
+  "service": "listings",
+  "seconds": 60,
+  "millicores": 43.5
+ },
+ {
+  "variant": "observability off, relay poll 1000 ms",
+  "service": "listings",
+  "seconds": 60,
+  "millicores": 32.3
+ },
+ {
+  "variant": "observability off, relay poll 60000 ms",
+  "service": "listings",
+  "seconds": 60,
+  "millicores": 29.7
+ },
+ {
+  "variant": "metrics on (no scrape), relay poll 100 ms",
+  "service": "listings",
+  "seconds": 60,
+  "millicores": 40.5
+ },
+ {
+  "variant": "full tracing, relay poll 100 ms",
+  "service": "listings",
+  "seconds": 60,
+  "millicores": 37
+ }
+]
