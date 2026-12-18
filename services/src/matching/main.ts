@@ -51,6 +51,10 @@ async function main() {
     pool,
     handler: async ({ client, event }) => {
       const p = event.payload;
+      // serialises with the cleanup handler so a late score cannot land after the compensation that should remove it
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [p.application_id]);
+      const gone = await client.query('SELECT 1 FROM compensated_applications WHERE application_id = $1', [p.application_id]);
+      if (gone.rowCount) return;
       const r = await client.query('SELECT vec FROM resume_vectors WHERE resume_id = $1', [p.resume_id]);
       const l = await client.query('SELECT vec FROM listing_vectors WHERE listing_id = $1', [p.listing_id]);
       if (!r.rows[0]) throw new Error('resume vector missing');
@@ -72,7 +76,10 @@ async function main() {
     topic: 'application.compensated',
     pool,
     handler: async ({ client, event }) => {
-      await client.query('DELETE FROM application_scores WHERE application_id = $1', [event.payload.application_id]);
+      const id = event.payload.application_id;
+      await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [id]);
+      await client.query('INSERT INTO compensated_applications (application_id) VALUES ($1) ON CONFLICT DO NOTHING', [id]);
+      await client.query('DELETE FROM application_scores WHERE application_id = $1', [id]);
     },
   });
 
