@@ -4,6 +4,8 @@ import {
 import { Pool } from 'pg';
 import { PRIMARY, REPLICA } from '../db/db.module';
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 @Controller('listings')
 export class ListingsController {
   constructor(
@@ -53,9 +55,12 @@ export class ListingsController {
 
   @Get(':id')
   async get(@Param('id') id: string) {
+    if (!UUID.test(id)) throw new NotFoundException();
     const { rows } = await this.replica.query(
-      `SELECT l.*, e.name AS employer_name, e.slug AS employer_slug
+      `SELECT l.*, e.name AS employer_name, e.slug AS employer_slug,
+              e.website AS employer_website, e.logo_url AS employer_logo, c.slug AS category
          FROM listings l JOIN employers e ON e.id = l.employer_id
+         JOIN categories c ON c.id = l.category_id
         WHERE l.id = $1 AND l.status IN ('published', 'expired', 'closed')`,
       [id],
     );
