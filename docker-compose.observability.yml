@@ -28,14 +28,17 @@ services:
 
   jaeger:
     image: jaegertracing/jaeger:latest
-    mem_limit: 384m
+    mem_limit: 640m
+    command: ["--config", "file:/etc/jaeger/config.yaml"]
+    volumes:
+      - ./deploy/observability/jaeger.yaml:/etc/jaeger/config.yaml:ro
     ports:
       - "16686:16686"
       - "4318:4318"
 
   grafana:
     image: grafana/grafana:latest
-    mem_limit: 256m
+    mem_limit: 384m
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-openrole-local}
       GF_USERS_ALLOW_SIGN_UP: "false"
