@@ -1,0 +1,23 @@
+{
+  "base": "http://localhost:3000",
+  "seconds": 20.1,
+  "concurrency": 20,
+  "distinctIds": 1000,
+  "zipfS": 1.1,
+  "requests": 5140,
+  "rps": 256.3,
+  "errors": 0,
+  "statuses": {
+    "200": 5140
+  },
+  "cache": {
+    "none": 5140
+  },
+  "hitRatio": 0,
+  "latencyMs": {
+    "p50": 70.64,
+    "p95": 125.19,
+    "p99": 192.62,
+    "max": 333.11
+  }
+}

@@ -1,0 +1,7 @@
+id 00ab4e1a-db43-4bde-a848-6375ec5c3b66 (edge cache warm before the change)
+edge before: 200
+UPDATE 1
+origin after close: 410
+edge after close:   200 X-Cache: HIT
+edge after cache clear: 410
+UPDATE 1

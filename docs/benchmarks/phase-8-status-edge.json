@@ -1,0 +1,77 @@
+{
+  "base": "http://localhost:8080",
+  "results": [
+    {
+      "case": "published job",
+      "path": "/jobs/3d813f6b-e149-4b71-90c0-afa96c35c90f",
+      "status": 200,
+      "cacheControl": "public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
+      "canonical": "http://localhost:8080/jobs/3d813f6b-e149-4b71-90c0-afa96c35c90f",
+      "jsonLd": true,
+      "noindex": false
+    },
+    {
+      "case": "expired job",
+      "path": "/jobs/417dc703-c1a8-45ec-8ad4-1086c1ace939",
+      "status": 410,
+      "cacheControl": "public, max-age=0, s-maxage=3600",
+      "canonical": null,
+      "jsonLd": false,
+      "noindex": true
+    },
+    {
+      "case": "closed job",
+      "path": "/jobs/65f5684e-c5bd-4885-9121-a1626724157a",
+      "status": 410,
+      "cacheControl": "public, max-age=0, s-maxage=3600",
+      "canonical": null,
+      "jsonLd": false,
+      "noindex": true
+    },
+    {
+      "case": "unknown uuid",
+      "path": "/jobs/00000000-0000-0000-0000-000000000000",
+      "status": 404,
+      "cacheControl": "public, max-age=0, s-maxage=60",
+      "canonical": null,
+      "jsonLd": false,
+      "noindex": true
+    },
+    {
+      "case": "malformed id",
+      "path": "/jobs/not-a-uuid",
+      "status": 404,
+      "cacheControl": "public, max-age=0, s-maxage=60",
+      "canonical": null,
+      "jsonLd": false,
+      "noindex": true
+    },
+    {
+      "case": "unknown company",
+      "path": "/companies/no-such-company",
+      "status": 404,
+      "cacheControl": "public, max-age=0, s-maxage=60",
+      "canonical": null,
+      "jsonLd": false,
+      "noindex": true
+    },
+    {
+      "case": "robots.txt",
+      "path": "/robots.txt",
+      "status": 200,
+      "cacheControl": "public, max-age=0, s-maxage=86400",
+      "canonical": null,
+      "jsonLd": false,
+      "noindex": false
+    },
+    {
+      "case": "sitemap index",
+      "path": "/sitemap.xml",
+      "status": 200,
+      "cacheControl": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+      "canonical": null,
+      "jsonLd": false,
+      "noindex": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "base": "http://localhost:8080",
+  "seconds": 20,
+  "concurrency": 20,
+  "distinctIds": 1000,
+  "zipfS": 1.1,
+  "requests": 81112,
+  "rps": 4055.4,
+  "errors": 0,
+  "statuses": {
+    "200": 81112
+  },
+  "cache": {
+    "MISS": 1000,
+    "HIT": 80112
+  },
+  "hitRatio": 0.9877,
+  "latencyMs": {
+    "p50": 3.79,
+    "p95": 8.02,
+    "p99": 40.31,
+    "max": 522.26
+  }
+}

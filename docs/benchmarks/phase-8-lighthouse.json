@@ -1,0 +1,81 @@
+{
+  "lighthouse": "12.8.2",
+  "form": "mobile emulation, simulated 4x CPU and slow 4G (Lighthouse defaults), headless Chrome, single run each, localhost",
+  "runs": {
+    "new-home-edge": {
+      "url": "http://localhost:8080/",
+      "scores": {
+        "performance": 98,
+        "accessibility": 92,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcpMs": 760,
+      "lcpMs": 2420,
+      "tbtMs": 11,
+      "cls": 0,
+      "ttfbMs": 13,
+      "failedSeo": []
+    },
+    "new-job-edge": {
+      "url": "http://localhost:8080/jobs/3d813f6b-e149-4b71-90c0-afa96c35c90f",
+      "scores": {
+        "performance": 100,
+        "accessibility": 95,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcpMs": 769,
+      "lcpMs": 1819,
+      "tbtMs": 10,
+      "cls": 0,
+      "ttfbMs": 26,
+      "failedSeo": []
+    },
+    "new-job-origin": {
+      "url": "http://localhost:3000/jobs/3d813f6b-e149-4b71-90c0-afa96c35c90f",
+      "scores": {
+        "performance": 98,
+        "accessibility": 95,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcpMs": 763,
+      "lcpMs": 2345,
+      "tbtMs": 13,
+      "cls": 0,
+      "ttfbMs": 41,
+      "failedSeo": []
+    },
+    "old-home": {
+      "url": "http://localhost:3001/",
+      "scores": {
+        "performance": 99,
+        "accessibility": 92,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcpMs": 757,
+      "lcpMs": 2177,
+      "tbtMs": 16,
+      "cls": 0,
+      "ttfbMs": 2,
+      "failedSeo": []
+    },
+    "old-job": {
+      "url": "http://localhost:3001/jobs/3d813f6b-e149-4b71-90c0-afa96c35c90f",
+      "scores": {
+        "performance": 98,
+        "accessibility": 95,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "fcpMs": 1694,
+      "lcpMs": 2221,
+      "tbtMs": 19,
+      "cls": 0,
+      "ttfbMs": 4,
+      "failedSeo": []
+    }
+  }
+}
