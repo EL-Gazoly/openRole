@@ -1,0 +1,27 @@
+{
+ "generated": "2026-12-18T14:24:02.478Z",
+ "rows": 20000,
+ "dim": 768,
+ "loadMs": 57541,
+ "buildMs": 43160,
+ "size": {
+  "idx": "78 MB",
+  "tbl": "1024 kB"
+ },
+ "exactScan": {
+  "p50": 407.1,
+  "p95": 2369
+ },
+ "hnsw": {
+  "ef_search=40": {
+   "p50": 3.6,
+   "p95": 9.1,
+   "recallAt10vsExact": 0.987
+  },
+  "ef_search=100": {
+   "p50": 8.5,
+   "p95": 28.5,
+   "recallAt10vsExact": 0.987
+  }
+ }
+}

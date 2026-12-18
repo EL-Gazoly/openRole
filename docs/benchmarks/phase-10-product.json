@@ -1,0 +1,69 @@
+{
+ "generated": "2026-12-18T14:16:02.248Z",
+ "index": {
+  "indexed": 196,
+  "ms": 5845
+ },
+ "quality": {
+  "search/keyword": {
+   "n": 21,
+   "p10": 0.7619,
+   "mrr": 0.7837
+  },
+  "search/vector": {
+   "n": 21,
+   "p10": 0.7667,
+   "mrr": 0.9048
+  },
+  "search/hybrid": {
+   "n": 21,
+   "p10": 0.7476,
+   "mrr": 0.8499
+  },
+  "match/resume": {
+   "n": 42,
+   "p10": 0.8381,
+   "mrr": 0.9796
+  },
+  "match/stress": {
+   "n": 56,
+   "p10": 0.7964,
+   "mrr": 0.9792
+  }
+ },
+ "latency": {
+  "searchHybridCold": {
+   "p50": 15.9,
+   "p95": 30.5,
+   "mean": 17.7
+  },
+  "searchHybridCached": {
+   "p50": 12.7,
+   "p95": 108.9,
+   "mean": 26.5
+  },
+  "searchKeywordOnly": {
+   "p50": 11.6,
+   "p95": 48.9,
+   "mean": 19.4
+  },
+  "matchCold": {
+   "p50": 35.5,
+   "p95": 206.3,
+   "mean": 55.8
+  }
+ },
+ "fallback": {
+  "matchHash": {
+   "p10": 0.3024
+  },
+  "searchModes": [
+   "keyword"
+  ],
+  "searchKeyword": {
+   "p10": 0.7619,
+   "mrr": 0.7837
+  }
+ },
+ "hnswVsExactOverlapTop10": 10
+}
