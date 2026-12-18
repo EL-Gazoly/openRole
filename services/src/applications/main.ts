@@ -6,7 +6,7 @@ import { runConsumer, stats } from '../shared/consumer';
 import { serveHttp, HttpError, uuidRe } from '../shared/http';
 import { loadService, grpcClient, callUnary } from '../shared/grpc';
 import { preflight } from '../shared/lifecycle';
-import { log as logger, gauge, counter, histogram } from '../shared/obs';
+import { log as logger, gauge, counter, histogram, setSpanAttr } from '../shared/obs';
 
 const pool = makePool('applications_db', 30);
 const relay = new OutboxRelay('applications', pool);
@@ -89,6 +89,7 @@ async function apply(body: any, key: string) {
       if (r) return r;
     }
     const id = randomUUID();
+    setSpanAttr('application.id', id);
     const guard = await c.query(
       'INSERT INTO application_keys (listing_id, applicant_id, idempotency_key, application_id) VALUES ($1,$2,$3,$4) ON CONFLICT DO NOTHING',
       [body.listing_id, body.applicant_id, key, id],

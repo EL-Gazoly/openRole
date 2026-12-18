@@ -112,3 +112,4 @@ export const headerValue = (h: Record<string, unknown> | undefined, k: string): 
 };
 
 export const nameActiveSpan = (name: string) => trace.getActiveSpan()?.updateName(name);
+export const setSpanAttr = (k: string, v: string | number) => trace.getActiveSpan()?.setAttribute(k, v);
