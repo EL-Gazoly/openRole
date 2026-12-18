@@ -4,6 +4,8 @@ A job board built to practice backend and infrastructure work: replication, part
 
 Status: Phase 8 done (real 404 and 410 for jobs, `JobPosting` structured data, sitemaps, robots, edge caching tested with an nginx stand-in). The workflows have not run on GitHub yet and Cloudflare was never applied. Next: Phase 9.
 
+Phase 10 (AI) is done and standalone: local embeddings and a small local language model through Ollama, pgvector search, resume-to-job scores and explanations, evaluated on a synthetic labelled set (see the closing summary below and `docs/decisions/phase-10.md`). It is not yet wired into the Phase 5 services or the web app.
+
 ## Run locally
 
 Requires Docker and Node 22+.
@@ -99,10 +101,26 @@ node scripts/phase8/edge-load.js http://localhost:8080 ids.txt 20 20
 
 The edge on port 8080 is nginx with a cache, standing in for Cloudflare. `ids.txt` is one published listing id per line. Set `SITE_URL` to the public origin at runtime and build time; canonical URLs and the sitemap use it.
 
+Phase 10 (AI; needs Homebrew `ollama` and about 1.7 GB of model downloads; it runs beside the other labs because pgvector is a separate 256 MB container on port 5490):
+
+```bash
+brew install ollama && (ollama serve &)
+ollama pull nomic-embed-text && ollama pull all-minilm && ollama pull qwen2.5:1.5b && ollama pull qwen2.5:0.5b
+docker compose -f docker-compose.ai.yml up -d
+(cd ai && npm install && npm start)
+node scripts/phase10/dataset.js
+node scripts/phase10/eval.js
+node scripts/phase10/eval-product.js docs/benchmarks/phase-10-product.json
+node scripts/phase10/eval-safety.js docs/benchmarks/phase-10-safety.json
+```
+
+`eval.js` needs only Ollama; the other scripts also need the pgvector container. `eval-product.js` empties the AI service's `listing_embeddings` table before indexing the evaluation set.
+
 ## Layout
 
 - `apps/api`: NestJS API
 - `apps/web`: Next.js frontend
+- `ai`: Phase 10 AI service (semantic search, match score, explanation) and its pgvector schema
 - `services`: Phase 5 microservices, event and gRPC contracts, per-service tables
 - `deploy`: Helm chart (with canary support) and kind configuration
 - `deploy/edge`: nginx cache config used as the local CDN
@@ -115,3 +133,18 @@ The edge on port 8080 is nginx with a cache, standing in for Cloudflare. `ids.tx
 - `docs/benchmarks`: raw benchmark output
 - `docs/interviews`: interview summary per phase
 - `docs/failures`: failure write-ups
+
+## The ten phases in one page
+
+1. **Core app.** Modular NestJS monolith, Next.js frontend, Postgres primary and replica; reads routed to the replica and replication lag measured.
+2. **Data scale.** Monthly partitions for listings and applications, archiving, millions of seeded rows, query plans before and after.
+3. **High availability.** Three-node Patroni, primary killed under load (failover time, data loss and client errors measured for asynchronous and synchronous replication), point-in-time recovery restored, failure write-up.
+4. **Sharding.** Application-level sharding by employer, then Citus; the cross-shard query problem written up.
+5. **Microservices and messaging.** Six services, three-broker Kafka, outbox and inbox, retry and dead-letter topics, an apply saga with compensation, load tests at 1x to 20x and failure tests (killed consumer, poison message, broker restart, duplicates).
+6. **Containers and Kubernetes.** Multi-stage images, Helm on kind, probes, HPA, rolling deploys and rollback.
+7. **Infrastructure and delivery.** Terraform validated against Moto, GitHub Actions workflows, canary release, migration-safety check. Production and Cloudflare were never applied, and the workflows have not run on GitHub.
+8. **Edge and SEO.** Real 404 and 410 for jobs, `JobPosting` JSON-LD, sitemaps, an nginx edge standing in for Cloudflare.
+9. **Observability and chaos.** Metrics, JSON logs, traces through Kafka and gRPC, Prometheus, Alertmanager, Jaeger and Grafana, chaos tests; see `docs/decisions/phase-9.md` for what was finished.
+10. **AI.** Local embeddings in pgvector beat the Phase 5 stand-in vectors from 0.31 to 0.86 precision at 10 on a synthetic labelled set, but plain keyword search tied them where the wording overlapped; keyword stuffing beats the score and is only flagged.
+
+Across all phases the numbers come from a laptop with a 4 GB Docker VM, so they are lab results, not production claims. Several results are negative or partial and are written down in the decision logs: the Phase 5 services are not connected to the monolith, the workflows never ran on GitHub, Cloudflare was never applied, and the AI service is not wired into the product.
