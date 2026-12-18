@@ -1,0 +1,80 @@
+[
+ {
+  "mode": "off",
+  "rate": 20,
+  "seconds": 15,
+  "hostLoadAvg": "18.6",
+  "accepted": 290,
+  "errors": 11,
+  "completed": 0,
+  "applyP50ms": 1397,
+  "applyP95ms": 5277,
+  "applyP99ms": 5978,
+  "sagaP50s": null,
+  "sagaP95s": null,
+  "cpuSecondsPerApplication": 0.0177,
+  "cpuSecondsTotal": 5.1,
+  "wallSeconds": 19.878,
+  "cpuByService": {
+   "listings": 0.6,
+   "search": 0.1,
+   "applications": 1.8,
+   "matching": 1,
+   "ingestion": 1.2,
+   "notifications": 0.5
+  },
+  "rssMbTotal": 448
+ },
+ {
+  "mode": "metrics",
+  "rate": 20,
+  "seconds": 15,
+  "hostLoadAvg": "18.1",
+  "accepted": 301,
+  "errors": 0,
+  "completed": 0,
+  "applyP50ms": 386,
+  "applyP95ms": 1625,
+  "applyP99ms": 1860,
+  "sagaP50s": null,
+  "sagaP95s": null,
+  "cpuSecondsPerApplication": 0.0191,
+  "cpuSecondsTotal": 5.7,
+  "wallSeconds": 15.736,
+  "cpuByService": {
+   "listings": 0.7,
+   "search": 0.2,
+   "applications": 1.8,
+   "matching": 1.2,
+   "ingestion": 1.4,
+   "notifications": 0.5
+  },
+  "rssMbTotal": 442
+ },
+ {
+  "mode": "full",
+  "rate": 20,
+  "seconds": 15,
+  "hostLoadAvg": "19.0",
+  "accepted": 256,
+  "errors": 45,
+  "completed": 0,
+  "applyP50ms": 6253,
+  "applyP95ms": 8734,
+  "applyP99ms": 9392,
+  "sagaP50s": null,
+  "sagaP95s": null,
+  "cpuSecondsPerApplication": 0.0254,
+  "cpuSecondsTotal": 6.5,
+  "wallSeconds": 21.037,
+  "cpuByService": {
+   "listings": 0.8,
+   "search": 0.2,
+   "applications": 2.2,
+   "matching": 1.2,
+   "ingestion": 1.5,
+   "notifications": 0.6
+  },
+  "rssMbTotal": 491
+ }
+]

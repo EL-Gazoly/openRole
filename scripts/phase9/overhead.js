@@ -18,7 +18,7 @@ const cpuSeconds = (p) => {
   return Number(m) * 60 + Number(s);
 };
 const rssMb = (p) => Number(execSync(`ps -o rss= -p ${p}`).toString().trim()) / 1024;
-const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(s.length * p))]; };
+const pct = (a, p) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(s.length * p))]; };
 
 async function waitReady() {
   for (let i = 0; i < 120; i++) {
@@ -28,6 +28,24 @@ async function waitReady() {
     } catch { await L.sleep(500); }
   }
   throw new Error('services not ready');
+}
+
+async function settled(maxSec = 180) {
+  let last = '';
+  let since = Date.now();
+  for (let i = 0; i < maxSec; i++) {
+    const text = await (await fetch('http://localhost:9308/metrics')).text().catch(() => '');
+    const members = text.split('\n').filter((l) => l.startsWith('kafka_consumergroup_members')).join('|');
+    const lag = Math.max(0, ...text.split('\n').filter((l) => l.startsWith('kafka_consumergroup_lag')).map((l) => Number(l.split(' ').pop())));
+    if (members && members === last && lag < 5) {
+      if (Date.now() - since > 15000) return;
+    } else {
+      last = members;
+      since = Date.now();
+    }
+    await L.sleep(1000);
+  }
+  throw new Error('consumer groups did not settle');
 }
 
 async function load(listings, secs) {
@@ -60,6 +78,7 @@ async function round(mode) {
   execSync(`OBSERVABILITY=${mode} ./scripts/services-run.sh restart`, { cwd: root, stdio: 'pipe' });
   await L.sleep(8000);
   await waitReady();
+  await settled();
   const listings = [];
   for (let i = 0; i < 5; i++) listings.push(await L.createListing());
   await L.sleep(2000);
@@ -76,9 +95,9 @@ async function round(mode) {
     `SELECT extract(epoch FROM (l.at - a.created_at))::float AS s FROM applications a JOIN saga_log l ON l.application_id = a.id AND l.step = 'completed' WHERE a.id = ANY($1)`, [r.ids])).rows.map((x) => x.s);
   const cpuTotal = cpu1.reduce((s, v, i) => s + v - cpu0[i], 0);
   return {
-    mode, rate, seconds, accepted: r.ids.length, errors: r.errors, completed: e2e.length,
+    mode, rate, seconds, hostLoadAvg: require('os').loadavg()[0].toFixed(1), accepted: r.ids.length, errors: r.errors, completed: e2e.length,
     applyP50ms: pct(r.lat, 0.5), applyP95ms: pct(r.lat, 0.95), applyP99ms: pct(r.lat, 0.99),
-    sagaP50s: Number(pct(e2e, 0.5).toFixed(3)), sagaP95s: Number(pct(e2e, 0.95).toFixed(3)),
+    sagaP50s: pct(e2e, 0.5) === null ? null : Number(pct(e2e, 0.5).toFixed(3)), sagaP95s: pct(e2e, 0.95) === null ? null : Number(pct(e2e, 0.95).toFixed(3)),
     cpuSecondsPerApplication: Number((cpuTotal / r.ids.length).toFixed(4)), cpuSecondsTotal: Number(cpuTotal.toFixed(1)), wallSeconds: wall,
     cpuByService: Object.fromEntries(SERVICES.map((s, i) => [s, Number((cpu1[i] - cpu0[i]).toFixed(1))])),
     rssMbTotal: Number(rss.toFixed(0)),
