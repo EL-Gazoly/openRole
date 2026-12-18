@@ -11,6 +11,8 @@ export async function enqueue(c: PoolClient, topic: string, key: string, payload
   await c.query('INSERT INTO outbox (id, topic, key, type, payload, traceparent) VALUES ($1, $2, $3, $2, $4, $5)', [id, topic, key, JSON.stringify(payload), currentTraceparent()]);
 }
 
+const POLL_MS = Number(process.env.OUTBOX_POLL_MS ?? 100);
+
 export class OutboxRelay {
   private running = true;
   published = 0;
@@ -44,7 +46,7 @@ export class OutboxRelay {
         log.error('outbox relay failed', e, { where: 'outbox' });
         await sleep(1000);
       }
-      if (n === 0) await sleep(100);
+      if (n === 0) await sleep(POLL_MS);
     }
   }
 
