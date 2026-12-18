@@ -15,7 +15,7 @@ Scope: the six Phase 5 services, the Kafka cluster and their Postgres, run the w
 | `consumer_messages_total` | service, group, outcome (`processed`, `duplicate`, `retried`, `dead_lettered`) | Consumer behaviour per group |
 | `consumer_handler_duration_seconds` | service, group | Handler cost, so a slow consumer is visible before it lags |
 | `outbox_pending`, `outbox_oldest_age_seconds` | service | The relay is publishing; a dead relay or broker shows up here first |
-| `saga_applications` (gauge), `saga_compensations_total`, `saga_completion_seconds` | status | The apply saga end to end, including the 15 s compensation target |
+| `saga_in_flight` (gauge), `saga_compensations_total`, `saga_completion_seconds` | status | The apply saga end to end, including the 15 s compensation target. The gauge counts only open rows (partial index); submitted and failed come from the counter and histogram |
 | `errors_total` | service, where | Unhandled errors, the substitute for Sentry (see below) |
 | `kafka_consumergroup_lag` | group, topic | Backlog per consumer group, from committed offsets against log end |
 | `kafka_dlq_messages` | topic | Messages sitting in each dead-letter topic |
