@@ -37,5 +37,9 @@ if (MODE === 'full') {
       new GrpcInstrumentation(),
     ],
   });
-  process.on('SIGTERM', () => void provider.forceFlush());
+  process.on('SIGTERM', () => {
+    void provider.forceFlush().finally(() => {
+      if (process.listenerCount('SIGTERM') <= 1) process.exit(0);
+    });
+  });
 }
