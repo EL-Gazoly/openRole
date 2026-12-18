@@ -1,0 +1,9 @@
+{
+ "source": "phase-9-chaos-kill-matching-outage30-fixed.json",
+ "note": "Figures copied from the console output of scripts/phase9/trace-coverage.js; the full report was overwritten by the later steady-state run and the traces have since been evicted from Jaeger (memory store capped at 4000 traces), so it cannot be regenerated. The 334 missing traces could not be classified as evicted or never exported.",
+ "applications": 2001,
+ "submitted": 1672,
+ "tracesFound": 1338,
+ "complete": 1338,
+ "noTraceFound": 334
+}

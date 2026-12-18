@@ -11,7 +11,7 @@ const REQUIRED = ['applications', 'listings', 'ingestion', 'matching', 'notifica
   const src = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   const from = new Date(src.startedAt).getTime() - 60000;
   const to = new Date(src.startedAt).getTime() + (src.config.seconds + 200) * 1000;
-  const traces = await fetchTraces('applications', from, to, 10000);
+  const traces = await fetchTraces('applications', from, to, 3999);
   const byApp = new Map();
   for (const [traceId, spans] of traces) {
     const post = spans.find((s) => s.attrs['application.id']);

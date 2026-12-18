@@ -1,0 +1,12 @@
+{
+ "source": "phase-9-chaos-steady-trace-coverage.json",
+ "applications": 602,
+ "submitted": 602,
+ "tracesFound": 602,
+ "complete": 602,
+ "incomplete": [],
+ "failedWithTrace": 0,
+ "failedTotal": 0,
+ "coveragePercent": 100,
+ "incompleteCount": 0
+}

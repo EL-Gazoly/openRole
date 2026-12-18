@@ -1,4 +1,4 @@
-// Chaos experiments for Phase 9. Usage: node scripts/phase9/chaos.js poison|kill-matching|kill-broker [rate] [seconds]
+// Chaos experiments for Phase 9. Usage: node scripts/phase9/chaos.js poison|steady|kill-matching|kill-broker [rate] [seconds]
 // Needs the Phase 5 stack, the observability stack, the services (ENABLE_FAULTS=1) and scripts/phase9/webhook-sink.js writing to $WEBHOOK_LOG.
 const fs = require('fs');
 const path = require('path');
@@ -124,6 +124,17 @@ const experiments = {
       const done = await L.waitStatus(r.body.application_id, ['submitted', 'failed'], 60000);
       ctx.mark('application_' + done.status);
       await L.sleep(25000);
+    },
+  },
+  steady: {
+    hypothesis: 'With no fault, every submitted application has one complete trace across all five services.',
+    async run(ctx) {
+      const listings = [];
+      for (let i = 0; i < 5; i++) listings.push(await L.createListing());
+      await L.sleep(1500);
+      ctx.t0 = Date.now();
+      Object.assign(ctx.load, await openLoop(ctx.rate, ctx.seconds, listings, ctx.t0));
+      ctx.ids.push(...ctx.load.ids);
     },
   },
   'kill-matching': {
