@@ -1,0 +1,9 @@
+# Phase 7 interview summary: infrastructure as code and delivery
+
+I wrote the contract first: what each Terraform module takes and returns, the pipeline stages, and two release rules, canary and expand-then-contract migrations. Then six small modules (network, registry, storage, IAM, compute, DNS) composed into a staging and a production environment that differ only in inputs, 40 resources each. I applied staging against Moto, a free AWS mock, because the current LocalStack image needs an account token. Plan took 2 s, apply 57 s, and a repository I deleted by hand showed up as drift and was repaired in under 5 s. Production and Cloudflare are validated only; nothing touched real AWS.
+
+The canary is a second one-pod Deployment behind the same Service, so traffic share equals replica count: with two stable pods, a third of requests. A build that passed readiness but returned 500s failed 390 of 390 canary requests, one third of Service requests failed for 20 seconds, and the script aborted and removed it in 33 seconds. A pod that never became ready was cut off at the 60-second deadline. A good build promoted with 0 errors.
+
+My first run reported 100 percent errors through the Service. Node reuses connections, kube-proxy picks a pod per connection, so every request stuck to the canary. Percentages need weighted routing, not replica counts; I wrote that down instead of hiding it.
+
+Honest limits: the GitHub workflows were linted and their commands run locally, but never ran on GitHub; I did not run `act`. The repository has no unit tests, so CI is type-checks, chart rendering, Terraform and migration checks. The migration check is a grep, a reminder at review time, not proof. Cost-wise, self-hosted k3s fits a roughly 10 dollar ceiling; managed services do not, and I would move only Postgres to a managed service first.

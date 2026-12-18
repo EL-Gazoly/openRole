@@ -2,7 +2,7 @@
 
 A job board built to practice backend and infrastructure work: replication, partitioning, failover, messaging, Kubernetes and observability. Work is split into phases, each with a decision log in `docs/decisions/`.
 
-Status: Phase 6 done (multi-stage images, Helm chart, kind cluster with probes, HPA, measured rolling update and rollback). Next: Phase 7.
+Status: Phase 7 done (Terraform modules applied against Moto, GitHub Actions workflows, canary releases on kind). The workflows have not run on GitHub yet. Next: Phase 8.
 
 ## Run locally
 
@@ -76,12 +76,25 @@ scripts/k8s/down.sh
 
 The cluster maps the services to the same host ports as before (4101 to 4106), the API to 4000 and web to 3000. It needs about 2.5 GB of the 4 GB Docker VM together with Kafka and Postgres.
 
+Phase 7 (Terraform, needs `terraform`, and Moto for the AWS API; the canary needs the Phase 6 cluster running):
+
+```bash
+docker run -d --name openrole-moto -p 4566:5000 motoserver/moto:latest
+node scripts/infra/tf-bench.js > docs/benchmarks/phase-7-terraform.json
+node scripts/deploy/canary.js search 0.4.0 --window 20
+scripts/deploy/check-migrations.sh origin/main
+```
+
+`canary.js` takes `--set KEY=VALUE` to break the canary pod's environment on purpose. Production and Cloudflare Terraform are validated only, never applied.
+
 ## Layout
 
 - `apps/api`: NestJS API
 - `apps/web`: Next.js frontend
 - `services`: Phase 5 microservices, event and gRPC contracts, per-service tables
-- `deploy`: Helm chart and kind configuration
+- `deploy`: Helm chart (with canary support) and kind configuration
+- `infra/terraform`: modules, staging and production environments, Cloudflare config, `CONTRACT.md`
+- `.github/workflows`: `ci.yml` and `deploy.yml`
 - `db`: migrations and seed data
 - `infra`: Postgres replication and Patroni setup
 - `scripts`: migration, seed, benchmark and replication lag scripts

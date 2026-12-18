@@ -24,7 +24,7 @@ The contract came first: `infra/terraform/CONTRACT.md` lists what each module ta
 
 ## Decisions
 
-**LocalStack became Moto.** The plan says LocalStack. The current `localstack/localstack` image refuses to start without an account auth token, and I may not create accounts. I used `motoserver/moto`, an open-source AWS API mock, as one container with the same provider `endpoints` approach. Cost: Moto's behaviour is not AWS's. It accepted a 0 to 65535 range nowhere I looked, but I did not test how closely it enforces IAM, ECR immutability or lifecycle rules; it accepted them and stored them. A green apply here shows the HCL is well formed and internally consistent, not that AWS would accept every argument.
+**LocalStack became Moto.** The plan says LocalStack. The current `localstack/localstack` image refuses to start without an account auth token, and I may not create accounts. I used `motoserver/moto`, an open-source AWS API mock, as one container with the same provider `endpoints` approach. Cost: Moto's behaviour is not AWS's. I did not test how closely it enforces IAM, ECR immutability or lifecycle rules; it accepted them and stored them. A green apply here shows the HCL is well formed and internally consistent, not that AWS would accept every argument.
 
 **Terraform and not OpenTofu.** `hashicorp/tap/terraform` installed without an account. The plan names Terraform, and OpenTofu would run the same HCL. Cost: the BSL licence, which does not matter for a portfolio project.
 
