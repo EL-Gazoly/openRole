@@ -12,10 +12,10 @@ const pool = makePool('applications_db', 30);
 const relay = new OutboxRelay('applications', pool);
 const compensations = counter('saga_compensations_total', 'Applications moved to failed by compensation');
 const completion = histogram('saga_completion_seconds', 'Seconds from application creation to submitted', [], [0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 30, 60]);
-gauge('saga_applications', 'Applications created in the last hour by status', ['status'], async (g) => {
-  const { rows } = await pool.query("SELECT status, count(*)::int AS n FROM applications WHERE created_at > now() - interval '1 hour' GROUP BY status");
+gauge('saga_in_flight', 'Applications not yet submitted or failed', ['status'], async (g) => {
+  const { rows } = await pool.query("SELECT status, count(*)::int AS n FROM applications WHERE status NOT IN ('submitted', 'failed') GROUP BY status");
   g.reset();
-  for (const s of ['pending', 'scored', 'submitted', 'failed']) g.set({ status: s }, 0);
+  for (const s of ['pending', 'scored']) g.set({ status: s }, 0);
   for (const r of rows) g.set({ status: r.status }, r.n);
 });
 const STEP_DEADLINE_MS = Number(process.env.SAGA_STEP_DEADLINE_MS ?? 15000);

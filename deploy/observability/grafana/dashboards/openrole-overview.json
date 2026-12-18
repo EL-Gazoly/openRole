@@ -915,7 +915,7 @@
   {
    "id": 19,
    "type": "timeseries",
-   "title": "Applications by status (last hour)",
+   "title": "Applications in flight",
    "datasource": {
     "type": "prometheus",
     "uid": "prometheus"
@@ -951,7 +951,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "max by (status) (saga_applications)",
+     "expr": "max by (status) (saga_in_flight)",
      "legendFormat": "{{status}}",
      "datasource": {
       "type": "prometheus",
@@ -963,7 +963,7 @@
   {
    "id": 20,
    "type": "timeseries",
-   "title": "Compensations per minute",
+   "title": "Saga outcomes per minute",
    "datasource": {
     "type": "prometheus",
     "uid": "prometheus"
@@ -1001,6 +1001,15 @@
      "refId": "A",
      "expr": "increase(saga_compensations_total[1m])",
      "legendFormat": "compensations",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prometheus"
+     }
+    },
+    {
+     "refId": "B",
+     "expr": "increase(saga_completion_seconds_count[1m])",
+     "legendFormat": "completed",
      "datasource": {
       "type": "prometheus",
       "uid": "prometheus"
