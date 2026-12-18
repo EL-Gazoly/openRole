@@ -1,0 +1,697 @@
+{
+ "experiment": "poison",
+ "hypothesis": "A resume with the poison marker reaches ingestion-parser.dlq after three retries (about 7 s), DeadLetterMessages notifies within 30 s of the application being created, the saga compensates the application, and there is no duplicate effect.",
+ "startedAt": "2026-12-18T15:38:45.226Z",
+ "config": {
+  "rate": 20,
+  "seconds": 100
+ },
+ "marks": {
+  "fault_injected": 4.598,
+  "application_failed": 13.803
+ },
+ "drainSecondsAfterLoad": 0.097,
+ "firstSeenSeconds": {
+  "SagaCompensations|applications/services|firing": 19.072,
+  "DeadLetterMessages|kafka-exporter/ingestion-parser.dlq|pending": 24.047,
+  "DeadLetterMessages|kafka-exporter/ingestion-parser.dlq|firing": 33.534
+ },
+ "webhook": [
+  {
+   "at": 18.417,
+   "status": "firing",
+   "alert": "SagaCompensations",
+   "labels": {
+    "job": "services",
+    "service": "applications"
+   }
+  },
+  {
+   "at": 33.55,
+   "status": "firing",
+   "alert": "DeadLetterMessages",
+   "labels": {
+    "job": "kafka-exporter",
+    "topic": "ingestion-parser.dlq"
+   }
+  }
+ ],
+ "load": {
+  "p50ms": null,
+  "p95ms": null
+ },
+ "truth": {
+  "total": 1,
+  "byStatus": {
+   "failed": 1
+  },
+  "missing": 0,
+  "duplicateScores": 0,
+  "duplicateEmails": 0
+ },
+ "applicationIds": [
+  "3472aaf8-2cff-424b-9772-000fb2d970cd"
+ ],
+ "timeline": [
+  {
+   "t": 0.044,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 1.05,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 2.018,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 3.065,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 4.088,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 5.034,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 6.112,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 7.363,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 8.086,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 9.227,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 10.134,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 11.064,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 12.065,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 13.11,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 14.067,
+   "alerts": [],
+   "maxLag": 0,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 15.262,
+   "alerts": [],
+   "maxLag": 1,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 16.155,
+   "alerts": [],
+   "maxLag": 1,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 17.151,
+   "alerts": [],
+   "maxLag": 1,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 64
+  },
+  {
+   "t": 18.041,
+   "alerts": [],
+   "maxLag": 1,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 19.072,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing"
+   ],
+   "maxLag": 1,
+   "dlq": 108,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 20.058,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 21.046,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 22.062,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 23.037,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 24.047,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 25.088,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 26.052,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 27.084,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 28.399,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 29.131,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 30.482,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 32.489,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 32.804,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:pending"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 33.534,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 34.579,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 35.607,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 36.515,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 37.577,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 38.509,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 39.607,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 40.702,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 41.557,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 42.516,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 43.547,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 44.508,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 45.58,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 46.614,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 47.524,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 48.517,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 49.557,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 50.537,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 51.521,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 52.641,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  },
+  {
+   "t": 53.627,
+   "alerts": [
+    "SagaCompensations[applications/services]:firing",
+    "DeadLetterMessages[kafka-exporter/ingestion-parser.dlq]:firing"
+   ],
+   "maxLag": 0,
+   "dlq": 109,
+   "underReplicated": 0,
+   "brokers": 3,
+   "targetsDown": null,
+   "compensations": 65
+  }
+ ]
+}
