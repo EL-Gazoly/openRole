@@ -2,7 +2,7 @@
 
 A job board built to practice backend and infrastructure work: replication, partitioning, failover, messaging, Kubernetes and observability. Work is split into phases, each with a decision log in `docs/decisions/`.
 
-Status: Phase 7 done (Terraform modules applied against Moto, GitHub Actions workflows, canary releases on kind). The workflows have not run on GitHub yet. Next: Phase 8.
+Status: Phase 8 done (real 404 and 410 for jobs, `JobPosting` structured data, sitemaps, robots, edge caching tested with an nginx stand-in). The workflows have not run on GitHub yet and Cloudflare was never applied. Next: Phase 9.
 
 ## Run locally
 
@@ -87,12 +87,25 @@ scripts/deploy/check-migrations.sh origin/main
 
 `canary.js` takes `--set KEY=VALUE` to break the canary pod's environment on purpose. Production and Cloudflare Terraform are validated only, never applied.
 
+Phase 8 (edge and SEO; needs the Phase 1 Postgres pair from `docker compose up -d`, the API and web from above):
+
+```bash
+SITE_URL=http://localhost:8080 npm --prefix apps/web run build
+SITE_URL=http://localhost:8080 npm --prefix apps/web start
+docker compose -f docker-compose.edge.yml up -d
+node scripts/phase8/status-codes.js http://localhost:8080 <live-id> <expired-id> <closed-id>
+node scripts/phase8/edge-load.js http://localhost:8080 ids.txt 20 20
+```
+
+The edge on port 8080 is nginx with a cache, standing in for Cloudflare. `ids.txt` is one published listing id per line. Set `SITE_URL` to the public origin at runtime and build time; canonical URLs and the sitemap use it.
+
 ## Layout
 
 - `apps/api`: NestJS API
 - `apps/web`: Next.js frontend
 - `services`: Phase 5 microservices, event and gRPC contracts, per-service tables
 - `deploy`: Helm chart (with canary support) and kind configuration
+- `deploy/edge`: nginx cache config used as the local CDN
 - `infra/terraform`: modules, staging and production environments, Cloudflare config, `CONTRACT.md`
 - `.github/workflows`: `ci.yml` and `deploy.yml`
 - `db`: migrations and seed data
