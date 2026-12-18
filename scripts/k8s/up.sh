@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 TAG=${1:-0.1.0}
-kind get clusters | grep -qx openrole || kind create cluster --config deploy/kind/cluster.yaml --wait 120s
+kind get clusters | grep -x openrole >/dev/null || kind create cluster --config deploy/kind/cluster.yaml --wait 120s
 
 kubectl config use-context kind-openrole
 
