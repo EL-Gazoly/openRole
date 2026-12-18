@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-18T13:17:46.062Z",
+  "note": "ci.yml commands run sequentially on one Mac, warm npm cache. GitHub runs jobs in parallel on other hardware, so this is not the real pipeline duration.",
+  "sequentialTotalSeconds": 197.74,
+  "stages": [
+    {
+      "stage": "lint: actionlint",
+      "seconds": 0.07,
+      "ok": true
+    },
+    {
+      "stage": "lint: shellcheck",
+      "seconds": 0.05,
+      "ok": true
+    },
+    {
+      "stage": "lint: helm lint and template",
+      "seconds": 0.27,
+      "ok": true
+    },
+    {
+      "stage": "typecheck: services",
+      "seconds": 1.31,
+      "ok": true
+    },
+    {
+      "stage": "typecheck: apps/api",
+      "seconds": 1.43,
+      "ok": true
+    },
+    {
+      "stage": "typecheck: apps/web",
+      "seconds": 5.26,
+      "ok": true
+    },
+    {
+      "stage": "terraform: fmt",
+      "seconds": 0.17,
+      "ok": true
+    },
+    {
+      "stage": "terraform: init and validate (3 roots)",
+      "seconds": 121.32,
+      "ok": true
+    },
+    {
+      "stage": "terraform: plan, apply, drift check against Moto",
+      "seconds": 67.86,
+      "ok": true
+    },
+    {
+      "stage": "terraform: destroy (cleanup, not in workflow)",
+      "seconds": 36.59,
+      "ok": true
+    }
+  ]
+}
