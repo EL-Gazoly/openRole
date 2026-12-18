@@ -44,6 +44,9 @@ jobs:
           cache: npm
           cache-dependency-path: ${{ matrix.project }}/package-lock.json
       - run: npm ci
+      - name: Generate Next route types
+        if: matrix.project == 'apps/web'
+        run: npx next typegen
       - run: npx tsc --noEmit -p tsconfig.json
 
   migrations:
@@ -68,8 +71,14 @@ jobs:
       AWS_ACCESS_KEY_ID: test
       AWS_SECRET_ACCESS_KEY: test
       AWS_REGION: eu-central-1
+      TF_PLUGIN_CACHE_DIR: ${{ github.workspace }}/.terraform-plugins
     steps:
       - uses: actions/checkout@v4
+      - run: mkdir -p "$TF_PLUGIN_CACHE_DIR"
+      - uses: actions/cache@v4
+        with:
+          path: .terraform-plugins
+          key: tf-plugins-${{ hashFiles('infra/terraform/**/.terraform.lock.hcl') }}
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.17.3
