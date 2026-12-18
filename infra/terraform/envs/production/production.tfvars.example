@@ -1,0 +1,2 @@
+ami_id      = "ami-REPLACE-WITH-DEBIAN-12"
+admin_cidrs = ["REPLACE-WITH-YOUR-IP/32"]
