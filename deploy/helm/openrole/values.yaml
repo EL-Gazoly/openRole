@@ -91,3 +91,11 @@ workloads:
     resources:
       requests: { cpu: 50m, memory: 128Mi }
       limits: { cpu: 500m, memory: 256Mi }
+
+# One extra pod of a workload running a different image tag behind the same Service.
+canary:
+  enabled: false
+  tag: ""
+  workloads: []
+  replicas: 1
+  env: {}   # per-pod overrides; an empty value means no override

@@ -1,0 +1,84 @@
+{{- if .Values.canary.enabled }}
+{{- range $name := .Values.canary.workloads }}
+{{- $raw := get $.Values.workloads $name }}
+{{- $w := include "openrole.workload" (dict "root" $ "w" $raw) | fromYaml }}
+{{- $o := $.Values.canary.env | default dict }}
+{{- $ctx := dict "root" $ "name" $name "w" (merge (dict "tag" $.Values.canary.tag) $w) }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}-canary
+  labels:
+    {{- include "openrole.labels" $ctx | nindent 4 }}
+    track: canary
+spec:
+  replicas: {{ $.Values.canary.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $name }}
+      track: canary
+  template:
+    metadata:
+      labels:
+        {{- include "openrole.labels" $ctx | nindent 8 }}
+        track: canary
+    spec:
+      terminationGracePeriodSeconds: {{ $.Values.terminationGracePeriodSeconds }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: {{ $name }}
+          image: {{ include "openrole.image" $ctx }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ $w.http }}
+            {{- if $w.grpc }}
+            - name: grpc
+              containerPort: {{ $w.grpc }}
+            {{- end }}
+          envFrom:
+            - configMapRef:
+                name: openrole-config
+          env:
+            {{- range $db := $w.databases }}
+            {{- if not (get $o (printf "DB_URL_%s" (upper $db))) }}
+            - name: DB_URL_{{ upper $db }}
+              valueFrom: { secretKeyRef: { name: openrole-db, key: DB_URL_{{ upper $db }} } }
+            {{- end }}
+            {{- end }}
+            {{- range $k, $v := $w.env }}
+            {{- if not (get $o $k) }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+            {{- end }}
+            {{- range $k, $v := $o }}
+            {{- if $v }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+            {{- end }}
+          livenessProbe:
+            httpGet: { path: {{ $w.probes.liveness }}, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          readinessProbe:
+            httpGet: { path: {{ $w.probes.readiness }}, port: http }
+            periodSeconds: 2
+            timeoutSeconds: 2
+            failureThreshold: 2
+          startupProbe:
+            httpGet: { path: {{ $w.probes.liveness }}, port: http }
+            periodSeconds: 2
+            failureThreshold: 30
+          resources:
+            {{- toYaml $w.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+{{- end }}
+{{- end }}
