@@ -85,6 +85,7 @@ workloads:
     nodePort: 30300
     env:
       API_URL: http://api:4000
+      SITE_URL: http://localhost:8080
     probes:
       liveness: /api/health
       readiness: /api/health
