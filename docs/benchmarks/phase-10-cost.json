@@ -1,0 +1,23 @@
+{
+ "generated": "2026-12-18T14:24:53.576Z",
+ "embedding": {
+  "model": "nomic-embed-text",
+  "samples": 20,
+  "meanMs": 14.9,
+  "meanTokens": 80,
+  "apiUsdPerMatch": 0.0000016,
+  "apiModel": "text-embedding-3-small",
+  "localUsdPerMatch": "not measured (electricity only)"
+ },
+ "explanation": {
+  "model": "qwen2.5:1.5b",
+  "samples": 10,
+  "meanMs": 694,
+  "meanPromptTokens": 261,
+  "meanOutputTokens": 84,
+  "apiUsdPerExplanation": 0.0000897,
+  "apiModel": "gpt-4o-mini"
+ },
+ "note": "Token counts are each local model tokenizer, not the API vendor tokenizer. The API models are different, larger models, so this compares price, not quality.",
+ "breakEven": "625,391 embedding matches per USD at the API rate"
+}
