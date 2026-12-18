@@ -1,0 +1,91 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Workflow files
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.7 -color
+      - name: Shell scripts
+        run: shellcheck -S warning scripts/deploy/*.sh scripts/k8s/*.sh
+      - name: Helm chart
+        run: |
+          helm lint deploy/helm/openrole -f deploy/helm/openrole/values-staging.yaml
+          helm template openrole deploy/helm/openrole -f deploy/helm/openrole/values-staging.yaml > /dev/null
+          helm template openrole deploy/helm/openrole --set canary.enabled=true --set canary.tag=x --set 'canary.workloads={search}' > /dev/null
+
+  typecheck:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [services, apps/api, apps/web]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit -p tsconfig.json
+
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reject destructive migrations
+        run: |
+          base=${{ github.event.pull_request.base.sha || github.event.before }}
+          scripts/deploy/check-migrations.sh "${base:-HEAD~1}"
+
+  terraform:
+    runs-on: ubuntu-latest
+    services:
+      moto:
+        image: motoserver/moto:latest
+        ports:
+          - 4566:5000
+    env:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_REGION: eu-central-1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - name: Format
+        run: terraform fmt -check -recursive infra/terraform
+      - name: Validate every root
+        run: |
+          for d in envs/staging envs/production cloudflare; do
+            terraform -chdir=infra/terraform/$d init -backend=false -input=false
+            terraform -chdir=infra/terraform/$d validate
+          done
+      - name: Plan, apply and check for drift against Moto
+        working-directory: infra/terraform/envs/staging
+        run: |
+          curl -fsS -X PUT http://localhost:4566/openrole-tfstate
+          terraform init -reconfigure -input=false -backend-config=backend.hcl
+          terraform plan -input=false -var-file=staging.tfvars -out=staging.tfplan
+          terraform apply -input=false staging.tfplan
+          terraform plan -input=false -var-file=staging.tfvars -detailed-exitcode
