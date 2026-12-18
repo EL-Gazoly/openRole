@@ -1,0 +1,10 @@
+# Local stand-in for the Cloudflare edge: nginx with a shared cache in front of the Next server on the host.
+services:
+  edge:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./deploy/edge/nginx.conf:/etc/nginx/conf.d/default.conf:ro
