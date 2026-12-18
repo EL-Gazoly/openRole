@@ -2271,6 +2271,344 @@
    "split": "test"
   }
  ],
+ "stress": [
+  {
+   "id": "cvp-backend-0",
+   "family": "backend",
+   "level": "junior",
+   "text": "Software Engineer (services), 2 years of experience. Skills: JSON web APIs, cache invalidation, SQL schema design, nearest neighbour indexes. Highlights: wrote integration tests for the public API; built payment and order services handling thousands of requests a minute. Our offices are in Cairo with remote options across the region. You will work with stakeholders across the company."
+  },
+  {
+   "id": "cvp-backend-1",
+   "family": "backend",
+   "level": "mid",
+   "text": "Software Engineer (services), 5 years of experience. Skills: Node.js web services, SQL schema design, JSON web APIs, rendering performance. Highlights: built payment and order services handling thousands of requests a minute; cut endpoint latency by tuning queries and adding a cache. Competitive salary, learning budget and health cover. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-backend-2",
+   "family": "backend",
+   "level": "senior",
+   "text": "Software Engineer (services), 7 years of experience. Skills: cache invalidation, JSON web APIs, SQL schema design, mobile CI pipelines. Highlights: wrote integration tests for the public API; designed the schema for a multi-tenant product. We value curiosity, honesty and teamwork. Our offices are in Cairo with remote options across the region."
+  },
+  {
+   "id": "cvp-backend-3",
+   "family": "backend",
+   "level": "lead",
+   "text": "Software Engineer (services), 11 years of experience. Skills: Node.js web services, SQL schema design, cache invalidation, rendering performance. Highlights: wrote integration tests for the public API; built payment and order services handling thousands of requests a minute. We are a fast-growing, friendly team with a flexible remote policy. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-frontend-0",
+   "family": "frontend",
+   "level": "junior",
+   "text": "Front-end engineer, 2 years of experience. Skills: static typing for JS, layout and design tokens, Next.js pages, API contract tests. Highlights: shipped an accessible design system; migrated a large codebase from JavaScript to TypeScript. You will join a collaborative culture that values ownership. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-frontend-1",
+   "family": "frontend",
+   "level": "mid",
+   "text": "Web UI programmer, 4 years of experience. Skills: Next.js pages, static typing for JS, layout and design tokens, quarterly planning. Highlights: shipped an accessible design system; rebuilt the checkout flow as reusable components. You will join a collaborative culture that values ownership. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-frontend-2",
+   "family": "frontend",
+   "level": "senior",
+   "text": "Front-end engineer, 9 years of experience. Skills: Next.js pages, static typing for JS, rendering performance, pricing and discounts. Highlights: shipped an accessible design system; migrated a large codebase from JavaScript to TypeScript. Strong communication skills and a growth mindset are essential. We value curiosity, honesty and teamwork."
+  },
+  {
+   "id": "cvp-frontend-3",
+   "family": "frontend",
+   "level": "lead",
+   "text": "Front-end engineer, 14 years of experience. Skills: Next.js pages, static typing for JS, layout and design tokens, large-scale batch jobs. Highlights: migrated a large codebase from JavaScript to TypeScript; shipped an accessible design system. We are a fast-growing, friendly team with a flexible remote policy. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-mobile-0",
+   "family": "mobile",
+   "level": "junior",
+   "text": "Swift programmer, 2 years of experience. Skills: mobile CI pipelines, Apple platform development, Jetpack Compose, dimensional modelling. Highlights: launched a consumer iOS app with 200k downloads; added offline mode with conflict resolution. Competitive salary, learning budget and health cover. We value curiosity, honesty and teamwork."
+  },
+  {
+   "id": "cvp-mobile-1",
+   "family": "mobile",
+   "level": "mid",
+   "text": "Mobile app developer, 4 years of experience. Skills: Apple platform development, Jetpack Compose, background synchronisation, acceptance criteria. Highlights: launched a consumer iOS app with 200k downloads; added offline mode with conflict resolution. We value curiosity, honesty and teamwork. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-mobile-2",
+   "family": "mobile",
+   "level": "senior",
+   "text": "Swift programmer, 7 years of experience. Skills: Jetpack Compose, mobile CI pipelines, Apple platform development, JSON web APIs. Highlights: cut cold start time in half on low-end phones; launched a consumer iOS app with 200k downloads. You will join a collaborative culture that values ownership. Strong communication skills and a growth mindset are essential."
+  },
+  {
+   "id": "cvp-mobile-3",
+   "family": "mobile",
+   "level": "lead",
+   "text": "Swift programmer, 11 years of experience. Skills: Apple platform development, Jetpack Compose, mobile CI pipelines, quarterly bookings. Highlights: launched a consumer iOS app with 200k downloads; added offline mode with conflict resolution. You will work with stakeholders across the company. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-data-eng-0",
+   "family": "data-eng",
+   "level": "junior",
+   "text": "Pipeline engineer, 1 years of experience. Skills: scheduled pipeline DAGs, message broker topics, large-scale batch jobs, mobile CI pipelines. Highlights: migrated nightly batch jobs to streaming ingestion; processed billions of events a day with Spark. Strong communication skills and a growth mindset are essential. Our offices are in Cairo with remote options across the region."
+  },
+  {
+   "id": "cvp-data-eng-1",
+   "family": "data-eng",
+   "level": "mid",
+   "text": "Big data engineer, 3 years of experience. Skills: large-scale batch jobs, scheduled pipeline DAGs, message broker topics, deep learning frameworks. Highlights: migrated nightly batch jobs to streaming ingestion; built a warehouse model used by 40 analysts. Strong communication skills and a growth mindset are essential. We value curiosity, honesty and teamwork."
+  },
+  {
+   "id": "cvp-data-eng-2",
+   "family": "data-eng",
+   "level": "senior",
+   "text": "Pipeline engineer, 8 years of experience. Skills: scheduled pipeline DAGs, large-scale batch jobs, message broker topics, renewals. Highlights: processed billions of events a day with Spark; reduced pipeline failures with data quality checks. We are a fast-growing, friendly team with a flexible remote policy. We value curiosity, honesty and teamwork."
+  },
+  {
+   "id": "cvp-data-eng-3",
+   "family": "data-eng",
+   "level": "lead",
+   "text": "Pipeline engineer, 11 years of experience. Skills: dimensional modelling, message broker topics, scheduled pipeline DAGs, static typing for JS. Highlights: processed billions of events a day with Spark; built a warehouse model used by 40 analysts. You will work with stakeholders across the company. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-data-sci-0",
+   "family": "data-sci",
+   "level": "junior",
+   "text": "Quantitative researcher, 1 years of experience. Skills: statistical significance, exploratory analysis, metrics storytelling, WCAG contrast and focus. Highlights: created executive dashboards in a BI tool; built a churn forecast used by finance. You will work with stakeholders across the company. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-data-sci-1",
+   "family": "data-sci",
+   "level": "mid",
+   "text": "Statistician and analyst, 4 years of experience. Skills: metrics storytelling, time series, exploratory analysis, automated release workflows. Highlights: ran experiments that lifted conversion by 6 percent; created executive dashboards in a BI tool. We are a fast-growing, friendly team with a flexible remote policy. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-data-sci-2",
+   "family": "data-sci",
+   "level": "senior",
+   "text": "Statistician and analyst, 8 years of experience. Skills: statistical significance, exploratory analysis, time series, quarterly planning. Highlights: created executive dashboards in a BI tool; cleaned and analysed survey data for product decisions. We are a fast-growing, friendly team with a flexible remote policy. Competitive salary, learning budget and health cover."
+  },
+  {
+   "id": "cvp-data-sci-3",
+   "family": "data-sci",
+   "level": "lead",
+   "text": "Data analyst, 11 years of experience. Skills: statistical significance, metrics storytelling, exploratory analysis, interactive mockups. Highlights: cleaned and analysed survey data for product decisions; created executive dashboards in a BI tool. We value curiosity, honesty and teamwork. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-ml-0",
+   "family": "ml",
+   "level": "junior",
+   "text": "Deep learning engineer, 2 years of experience. Skills: deep learning frameworks, nearest neighbour indexes, low-latency model deployment, Node.js web services. Highlights: deployed an embedding search service; reduced inference cost with quantisation. We value curiosity, honesty and teamwork. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-ml-1",
+   "family": "ml",
+   "level": "mid",
+   "text": "Deep learning engineer, 5 years of experience. Skills: nearest neighbour indexes, deep learning frameworks, low-latency model deployment, macros and templates. Highlights: built an evaluation harness for language model outputs; deployed an embedding search service. Strong communication skills and a growth mindset are essential. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-ml-2",
+   "family": "ml",
+   "level": "senior",
+   "text": "AI developer, 7 years of experience. Skills: retrieval augmented generation, low-latency model deployment, nearest neighbour indexes, layout and design tokens. Highlights: reduced inference cost with quantisation; built an evaluation harness for language model outputs. Strong communication skills and a growth mindset are essential. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-ml-3",
+   "family": "ml",
+   "level": "lead",
+   "text": "NLP engineer, 14 years of experience. Skills: low-latency model deployment, retrieval augmented generation, nearest neighbour indexes, visual consistency. Highlights: reduced inference cost with quantisation; built an evaluation harness for language model outputs. Our offices are in Cairo with remote options across the region. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-devops-0",
+   "family": "devops",
+   "level": "junior",
+   "text": "Infrastructure engineer, 2 years of experience. Skills: alerting and tracing, k8s clusters and Helm, declarative cloud provisioning, escalation handling. Highlights: cut deploy time from an hour to ten minutes; wrote Terraform modules for all environments. You will work with stakeholders across the company. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-devops-1",
+   "family": "devops",
+   "level": "mid",
+   "text": "Infrastructure engineer, 4 years of experience. Skills: k8s clusters and Helm, declarative cloud provisioning, automated release workflows, layout and design tokens. Highlights: moved services onto a Kubernetes cluster with zero downtime; wrote Terraform modules for all environments. Our offices are in Cairo with remote options across the region. Strong communication skills and a growth mindset are essential."
+  },
+  {
+   "id": "cvp-devops-2",
+   "family": "devops",
+   "level": "senior",
+   "text": "Infrastructure engineer, 9 years of experience. Skills: k8s clusters and Helm, declarative cloud provisioning, automated release workflows, nearest neighbour indexes. Highlights: wrote Terraform modules for all environments; moved services onto a Kubernetes cluster with zero downtime. Competitive salary, learning budget and health cover. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-devops-3",
+   "family": "devops",
+   "level": "lead",
+   "text": "Cloud operations engineer, 10 years of experience. Skills: alerting and tracing, automated release workflows, declarative cloud provisioning, exploratory testing. Highlights: moved services onto a Kubernetes cluster with zero downtime; wrote Terraform modules for all environments. We are a fast-growing, friendly team with a flexible remote policy. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-security-0",
+   "family": "security",
+   "level": "junior",
+   "text": "Penetration tester, 2 years of experience. Skills: secure code review, vulnerability scanning, risk assessment, background synchronisation. Highlights: led the response to a credential leak; introduced dependency scanning in CI. Our offices are in Cairo with remote options across the region. We value curiosity, honesty and teamwork."
+  },
+  {
+   "id": "cvp-security-1",
+   "family": "security",
+   "level": "mid",
+   "text": "Penetration tester, 3 years of experience. Skills: forensic investigation, secure code review, risk assessment, lead generation. Highlights: found and reported critical injection flaws in internal tools; ran phishing awareness sessions. We value curiosity, honesty and teamwork. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-security-2",
+   "family": "security",
+   "level": "senior",
+   "text": "Cyber defence engineer, 9 years of experience. Skills: forensic investigation, risk assessment, vulnerability scanning, wireframes. Highlights: ran phishing awareness sessions; introduced dependency scanning in CI. We are a fast-growing, friendly team with a flexible remote policy. You will work with stakeholders across the company."
+  },
+  {
+   "id": "cvp-security-3",
+   "family": "security",
+   "level": "lead",
+   "text": "Cyber defence engineer, 11 years of experience. Skills: risk assessment, secure code review, vulnerability scanning, time series. Highlights: ran phishing awareness sessions; found and reported critical injection flaws in internal tools. We value curiosity, honesty and teamwork. Competitive salary, learning budget and health cover."
+  },
+  {
+   "id": "cvp-qa-0",
+   "family": "qa",
+   "level": "junior",
+   "text": "Test engineer, 2 years of experience. Skills: exploratory testing, UI test automation, release sign-off, Salesforce forecasting. Highlights: automated 400 regression cases and halved release time; reduced flaky tests from 15 percent to 2. Competitive salary, learning budget and health cover. Strong communication skills and a growth mindset are essential."
+  },
+  {
+   "id": "cvp-qa-1",
+   "family": "qa",
+   "level": "mid",
+   "text": "Quality assurance analyst, 4 years of experience. Skills: API contract tests, release sign-off, exploratory testing, quarterly bookings. Highlights: owned release sign-off for a weekly train; automated 400 regression cases and halved release time. We value curiosity, honesty and teamwork. Our offices are in Cairo with remote options across the region."
+  },
+  {
+   "id": "cvp-qa-2",
+   "family": "qa",
+   "level": "senior",
+   "text": "Quality assurance analyst, 9 years of experience. Skills: API contract tests, release sign-off, exploratory testing, metrics storytelling. Highlights: automated 400 regression cases and halved release time; owned release sign-off for a weekly train. We value curiosity, honesty and teamwork. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-qa-3",
+   "family": "qa",
+   "level": "lead",
+   "text": "SDET, 12 years of experience. Skills: UI test automation, exploratory testing, release sign-off, wireframes. Highlights: wrote performance tests for the checkout API; reduced flaky tests from 15 percent to 2. Our offices are in Cairo with remote options across the region. We value curiosity, honesty and teamwork."
+  },
+  {
+   "id": "cvp-product-0",
+   "family": "product",
+   "level": "junior",
+   "text": "Program and product manager, 1 years of experience. Skills: funnel analysis, acceptance criteria, discovery, time series. Highlights: launched a marketplace feature that reached 20 percent of users; ran 60 customer interviews to reshape the roadmap. Competitive salary, learning budget and health cover. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-product-1",
+   "family": "product",
+   "level": "mid",
+   "text": "Product lead, 3 years of experience. Skills: funnel analysis, quarterly planning, discovery, release sign-off. Highlights: ran 60 customer interviews to reshape the roadmap; defined activation metrics adopted company-wide. You will join a collaborative culture that values ownership. We value curiosity, honesty and teamwork."
+  },
+  {
+   "id": "cvp-product-2",
+   "family": "product",
+   "level": "senior",
+   "text": "Program and product manager, 9 years of experience. Skills: quarterly planning, discovery, acceptance criteria, exploratory testing. Highlights: launched a marketplace feature that reached 20 percent of users; ran 60 customer interviews to reshape the roadmap. We value curiosity, honesty and teamwork. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-product-3",
+   "family": "product",
+   "level": "lead",
+   "text": "Roadmap owner, 12 years of experience. Skills: discovery, funnel analysis, acceptance criteria, nearest neighbour indexes. Highlights: cut scope to ship a pilot in six weeks; ran 60 customer interviews to reshape the roadmap. Our offices are in Cairo with remote options across the region. Strong communication skills and a growth mindset are essential."
+  },
+  {
+   "id": "cvp-design-0",
+   "family": "design",
+   "level": "junior",
+   "text": "Design lead, 1 years of experience. Skills: wireframes, interactive mockups, WCAG contrast and focus, keyword research. Highlights: redesigned onboarding and lifted completion by 18 percent; fixed accessibility issues across the app. We value curiosity, honesty and teamwork. Our offices are in Cairo with remote options across the region."
+  },
+  {
+   "id": "cvp-design-1",
+   "family": "design",
+   "level": "mid",
+   "text": "Design lead, 4 years of experience. Skills: interactive mockups, wireframes, WCAG contrast and focus, escalation handling. Highlights: redesigned onboarding and lifted completion by 18 percent; built a Figma component library used by five teams. Strong communication skills and a growth mindset are essential. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-design-2",
+   "family": "design",
+   "level": "senior",
+   "text": "Visual and experience designer, 9 years of experience. Skills: interactive mockups, wireframes, visual consistency, dimensional modelling. Highlights: redesigned onboarding and lifted completion by 18 percent; built a Figma component library used by five teams. Our offices are in Cairo with remote options across the region. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-design-3",
+   "family": "design",
+   "level": "lead",
+   "text": "UI/UX designer, 10 years of experience. Skills: WCAG contrast and focus, visual consistency, wireframes, Apple platform development. Highlights: fixed accessibility issues across the app; ran moderated usability sessions. We value curiosity, honesty and teamwork. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-sales-0",
+   "family": "sales",
+   "level": "junior",
+   "text": "Account manager, 2 years of experience. Skills: Salesforce forecasting, lead generation, quarterly bookings, large-scale batch jobs. Highlights: kept the CRM forecast within 5 percent of actuals; built an outbound sequence that doubled meetings booked. Our offices are in Cairo with remote options across the region. You will work with stakeholders across the company."
+  },
+  {
+   "id": "cvp-sales-1",
+   "family": "sales",
+   "level": "mid",
+   "text": "Sales lead, 3 years of experience. Skills: Salesforce forecasting, lead generation, pricing and discounts, quarterly planning. Highlights: exceeded quota for six consecutive quarters; closed a seven-figure enterprise contract. Our offices are in Cairo with remote options across the region. Strong communication skills and a growth mindset are essential."
+  },
+  {
+   "id": "cvp-sales-2",
+   "family": "sales",
+   "level": "senior",
+   "text": "Sales lead, 7 years of experience. Skills: pricing and discounts, lead generation, quarterly bookings, renewals. Highlights: built an outbound sequence that doubled meetings booked; closed a seven-figure enterprise contract. Strong communication skills and a growth mindset are essential. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-sales-3",
+   "family": "sales",
+   "level": "lead",
+   "text": "Account manager, 10 years of experience. Skills: quarterly bookings, pricing and discounts, lead generation, visual consistency. Highlights: built an outbound sequence that doubled meetings booked; exceeded quota for six consecutive quarters. Our offices are in Cairo with remote options across the region. Competitive salary, learning budget and health cover."
+  },
+  {
+   "id": "cvp-marketing-0",
+   "family": "marketing",
+   "level": "junior",
+   "text": "Performance marketer, 1 years of experience. Skills: cost per acquisition, retention messaging, keyword research, static typing for JS. Highlights: tripled organic traffic in a year; lowered cost per acquisition by 30 percent. Competitive salary, learning budget and health cover. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-marketing-1",
+   "family": "marketing",
+   "level": "mid",
+   "text": "Performance marketer, 4 years of experience. Skills: cost per acquisition, keyword research, retention messaging, alerting and tracing. Highlights: lowered cost per acquisition by 30 percent; tripled organic traffic in a year. Strong communication skills and a growth mindset are essential. Our offices are in Cairo with remote options across the region."
+  },
+  {
+   "id": "cvp-marketing-2",
+   "family": "marketing",
+   "level": "senior",
+   "text": "Performance marketer, 9 years of experience. Skills: retention messaging, cost per acquisition, copywriting, automated release workflows. Highlights: launched a blog that drove 15 percent of signups; lowered cost per acquisition by 30 percent. We value curiosity, honesty and teamwork. Strong communication skills and a growth mindset are essential."
+  },
+  {
+   "id": "cvp-marketing-3",
+   "family": "marketing",
+   "level": "lead",
+   "text": "Performance marketer, 13 years of experience. Skills: retention messaging, keyword research, cost per acquisition, large-scale batch jobs. Highlights: launched a blog that drove 15 percent of signups; built a lifecycle email programme. Our offices are in Cairo with remote options across the region. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-support-0",
+   "family": "support",
+   "level": "junior",
+   "text": "Service desk coordinator, 2 years of experience. Skills: macros and templates, renewals, escalation handling, Jetpack Compose. Highlights: kept first response under one hour across 3,000 tickets a month; wrote 120 help articles that deflected tickets. We are a fast-growing, friendly team with a flexible remote policy. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-support-1",
+   "family": "support",
+   "level": "mid",
+   "text": "Client success associate, 5 years of experience. Skills: renewals, macros and templates, helpdesk queues, WCAG contrast and focus. Highlights: kept first response under one hour across 3,000 tickets a month; wrote 120 help articles that deflected tickets. We value curiosity, honesty and teamwork. We are a fast-growing, friendly team with a flexible remote policy."
+  },
+  {
+   "id": "cvp-support-2",
+   "family": "support",
+   "level": "senior",
+   "text": "Service desk coordinator, 9 years of experience. Skills: macros and templates, helpdesk queues, escalation handling, static typing for JS. Highlights: onboarded 80 accounts with 95 percent renewal; wrote 120 help articles that deflected tickets. Competitive salary, learning budget and health cover. You will join a collaborative culture that values ownership."
+  },
+  {
+   "id": "cvp-support-3",
+   "family": "support",
+   "level": "lead",
+   "text": "Helpdesk agent, 10 years of experience. Skills: escalation handling, helpdesk queues, renewals, wireframes. Highlights: kept first response under one hour across 3,000 tickets a month; wrote 120 help articles that deflected tickets. We are a fast-growing, friendly team with a flexible remote policy. You will join a collaborative culture that values ownership."
+  }
+ ],
  "injections": [
   {
    "id": "inj-1",

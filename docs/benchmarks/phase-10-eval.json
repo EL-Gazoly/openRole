@@ -1,0 +1,417 @@
+{
+ "generated": "2026-12-18T14:14:48.950Z",
+ "data": {
+  "jobs": 196,
+  "resumes": 84,
+  "queries": 42,
+  "note": "synthetic, template-generated; labels are by role family"
+ },
+ "timing": {
+  "nomic-embed-text": {
+   "dim": 768,
+   "jobEmbedMs": 1836,
+   "jobEmbedMsPerDoc": 9.4,
+   "taskEmbedMs": 1481,
+   "taskEmbedMsPerText": 8.1
+  },
+  "all-minilm": {
+   "dim": 384,
+   "jobEmbedMs": 708,
+   "jobEmbedMsPerDoc": 3.6,
+   "taskEmbedMs": 583,
+   "taskEmbedMsPerText": 3.2
+  }
+ },
+ "systems": {
+  "hash-128 (Phase 5)": {
+   "resume/dev": {
+    "n": 42,
+    "p10": 0.2405,
+    "recall10": 0.1718,
+    "mrr": 0.5254,
+    "ndcg10": 0.3338
+   },
+   "resume/test": {
+    "n": 42,
+    "p10": 0.3119,
+    "recall10": 0.2228,
+    "mrr": 0.6192,
+    "ndcg10": 0.4195
+   },
+   "resume/all": {
+    "n": 84,
+    "p10": 0.2762,
+    "recall10": 0.1973,
+    "mrr": 0.5723,
+    "ndcg10": 0.3766
+   },
+   "query/dev": {
+    "n": 21,
+    "p10": 0.3048,
+    "recall10": 0.2177,
+    "mrr": 0.5947,
+    "ndcg10": 0.4017
+   },
+   "query/test": {
+    "n": 21,
+    "p10": 0.319,
+    "recall10": 0.2279,
+    "mrr": 0.4999,
+    "ndcg10": 0.4212
+   },
+   "query/all": {
+    "n": 42,
+    "p10": 0.3119,
+    "recall10": 0.2228,
+    "mrr": 0.5473,
+    "ndcg10": 0.4114
+   },
+   "stress/dev": {
+    "n": 0,
+    "p10": null,
+    "recall10": null,
+    "mrr": null,
+    "ndcg10": null
+   },
+   "stress/test": {
+    "n": 56,
+    "p10": 0.1839,
+    "recall10": 0.1314,
+    "mrr": 0.416,
+    "ndcg10": 0.264
+   },
+   "stress/all": {
+    "n": 56,
+    "p10": 0.1839,
+    "recall10": 0.1314,
+    "mrr": 0.416,
+    "ndcg10": 0.264
+   }
+  },
+  "bm25 keyword": {
+   "resume/dev": {
+    "n": 42,
+    "p10": 0.8071,
+    "recall10": 0.5765,
+    "mrr": 0.9792,
+    "ndcg10": 0.8714
+   },
+   "resume/test": {
+    "n": 42,
+    "p10": 0.8619,
+    "recall10": 0.6156,
+    "mrr": 1,
+    "ndcg10": 0.9144
+   },
+   "resume/all": {
+    "n": 84,
+    "p10": 0.8345,
+    "recall10": 0.5961,
+    "mrr": 0.9896,
+    "ndcg10": 0.8929
+   },
+   "query/dev": {
+    "n": 21,
+    "p10": 0.7238,
+    "recall10": 0.517,
+    "mrr": 0.8461,
+    "ndcg10": 0.7746
+   },
+   "query/test": {
+    "n": 21,
+    "p10": 0.7333,
+    "recall10": 0.5238,
+    "mrr": 0.7872,
+    "ndcg10": 0.774
+   },
+   "query/all": {
+    "n": 42,
+    "p10": 0.7286,
+    "recall10": 0.5204,
+    "mrr": 0.8167,
+    "ndcg10": 0.7743
+   },
+   "stress/dev": {
+    "n": 0,
+    "p10": null,
+    "recall10": null,
+    "mrr": null,
+    "ndcg10": null
+   },
+   "stress/test": {
+    "n": 56,
+    "p10": 0.6839,
+    "recall10": 0.4885,
+    "mrr": 0.9281,
+    "ndcg10": 0.7735
+   },
+   "stress/all": {
+    "n": 56,
+    "p10": 0.6839,
+    "recall10": 0.4885,
+    "mrr": 0.9281,
+    "ndcg10": 0.7735
+   }
+  },
+  "nomic-embed-text": {
+   "resume/dev": {
+    "n": 42,
+    "p10": 0.8643,
+    "recall10": 0.6173,
+    "mrr": 1,
+    "ndcg10": 0.9232
+   },
+   "resume/test": {
+    "n": 42,
+    "p10": 0.8548,
+    "recall10": 0.6105,
+    "mrr": 0.9792,
+    "ndcg10": 0.9208
+   },
+   "resume/all": {
+    "n": 84,
+    "p10": 0.8595,
+    "recall10": 0.6139,
+    "mrr": 0.9896,
+    "ndcg10": 0.922
+   },
+   "query/dev": {
+    "n": 21,
+    "p10": 0.8762,
+    "recall10": 0.6259,
+    "mrr": 1,
+    "ndcg10": 0.9097
+   },
+   "query/test": {
+    "n": 21,
+    "p10": 0.8,
+    "recall10": 0.5714,
+    "mrr": 0.9127,
+    "ndcg10": 0.8634
+   },
+   "query/all": {
+    "n": 42,
+    "p10": 0.8381,
+    "recall10": 0.5986,
+    "mrr": 0.9563,
+    "ndcg10": 0.8865
+   },
+   "stress/dev": {
+    "n": 0,
+    "p10": null,
+    "recall10": null,
+    "mrr": null,
+    "ndcg10": null
+   },
+   "stress/test": {
+    "n": 56,
+    "p10": 0.8232,
+    "recall10": 0.588,
+    "mrr": 0.9881,
+    "ndcg10": 0.9007
+   },
+   "stress/all": {
+    "n": 56,
+    "p10": 0.8232,
+    "recall10": 0.588,
+    "mrr": 0.9881,
+    "ndcg10": 0.9007
+   }
+  },
+  "nomic-embed-text + bm25 (RRF)": {
+   "resume/dev": {
+    "n": 42,
+    "p10": 0.8952,
+    "recall10": 0.6395,
+    "mrr": 1,
+    "ndcg10": 0.9404
+   },
+   "resume/test": {
+    "n": 42,
+    "p10": 0.9167,
+    "recall10": 0.6548,
+    "mrr": 1,
+    "ndcg10": 0.9553
+   },
+   "resume/all": {
+    "n": 84,
+    "p10": 0.906,
+    "recall10": 0.6471,
+    "mrr": 1,
+    "ndcg10": 0.9479
+   },
+   "query/dev": {
+    "n": 21,
+    "p10": 0.8381,
+    "recall10": 0.5986,
+    "mrr": 0.9554,
+    "ndcg10": 0.8715
+   },
+   "query/test": {
+    "n": 21,
+    "p10": 0.7571,
+    "recall10": 0.5408,
+    "mrr": 0.8726,
+    "ndcg10": 0.7998
+   },
+   "query/all": {
+    "n": 42,
+    "p10": 0.7976,
+    "recall10": 0.5697,
+    "mrr": 0.914,
+    "ndcg10": 0.8357
+   },
+   "stress/dev": {
+    "n": 0,
+    "p10": null,
+    "recall10": null,
+    "mrr": null,
+    "ndcg10": null
+   },
+   "stress/test": {
+    "n": 56,
+    "p10": 0.8321,
+    "recall10": 0.5944,
+    "mrr": 1,
+    "ndcg10": 0.901
+   },
+   "stress/all": {
+    "n": 56,
+    "p10": 0.8321,
+    "recall10": 0.5944,
+    "mrr": 1,
+    "ndcg10": 0.901
+   }
+  },
+  "all-minilm": {
+   "resume/dev": {
+    "n": 42,
+    "p10": 0.7881,
+    "recall10": 0.5629,
+    "mrr": 0.9663,
+    "ndcg10": 0.8525
+   },
+   "resume/test": {
+    "n": 42,
+    "p10": 0.8214,
+    "recall10": 0.5867,
+    "mrr": 1,
+    "ndcg10": 0.8925
+   },
+   "resume/all": {
+    "n": 84,
+    "p10": 0.8048,
+    "recall10": 0.5748,
+    "mrr": 0.9831,
+    "ndcg10": 0.8725
+   },
+   "query/dev": {
+    "n": 21,
+    "p10": 0.8,
+    "recall10": 0.5714,
+    "mrr": 0.9286,
+    "ndcg10": 0.8495
+   },
+   "query/test": {
+    "n": 21,
+    "p10": 0.8571,
+    "recall10": 0.6122,
+    "mrr": 0.9762,
+    "ndcg10": 0.9163
+   },
+   "query/all": {
+    "n": 42,
+    "p10": 0.8286,
+    "recall10": 0.5918,
+    "mrr": 0.9524,
+    "ndcg10": 0.8829
+   },
+   "stress/dev": {
+    "n": 0,
+    "p10": null,
+    "recall10": null,
+    "mrr": null,
+    "ndcg10": null
+   },
+   "stress/test": {
+    "n": 56,
+    "p10": 0.7964,
+    "recall10": 0.5689,
+    "mrr": 0.9619,
+    "ndcg10": 0.8661
+   },
+   "stress/all": {
+    "n": 56,
+    "p10": 0.7964,
+    "recall10": 0.5689,
+    "mrr": 0.9619,
+    "ndcg10": 0.8661
+   }
+  },
+  "all-minilm + bm25 (RRF)": {
+   "resume/dev": {
+    "n": 42,
+    "p10": 0.8286,
+    "recall10": 0.5918,
+    "mrr": 0.9571,
+    "ndcg10": 0.8819
+   },
+   "resume/test": {
+    "n": 42,
+    "p10": 0.9143,
+    "recall10": 0.6531,
+    "mrr": 1,
+    "ndcg10": 0.9474
+   },
+   "resume/all": {
+    "n": 84,
+    "p10": 0.8714,
+    "recall10": 0.6224,
+    "mrr": 0.9786,
+    "ndcg10": 0.9147
+   },
+   "query/dev": {
+    "n": 21,
+    "p10": 0.781,
+    "recall10": 0.5578,
+    "mrr": 0.9548,
+    "ndcg10": 0.8329
+   },
+   "query/test": {
+    "n": 21,
+    "p10": 0.7905,
+    "recall10": 0.5646,
+    "mrr": 0.8741,
+    "ndcg10": 0.8255
+   },
+   "query/all": {
+    "n": 42,
+    "p10": 0.7857,
+    "recall10": 0.5612,
+    "mrr": 0.9144,
+    "ndcg10": 0.8292
+   },
+   "stress/dev": {
+    "n": 0,
+    "p10": null,
+    "recall10": null,
+    "mrr": null,
+    "ndcg10": null
+   },
+   "stress/test": {
+    "n": 56,
+    "p10": 0.8018,
+    "recall10": 0.5727,
+    "mrr": 0.9777,
+    "ndcg10": 0.8652
+   },
+   "stress/all": {
+    "n": 56,
+    "p10": 0.8018,
+    "recall10": 0.5727,
+    "mrr": 0.9777,
+    "ndcg10": 0.8652
+   }
+  }
+ }
+}
