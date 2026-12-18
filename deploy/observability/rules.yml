@@ -1,0 +1,67 @@
+groups:
+  - name: openrole
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 15s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.job }} {{ $labels.instance }} is not answering scrapes"
+
+      - alert: ConsumerLagHigh
+        expr: max by (group, topic) (kafka_consumergroup_lag) > 100
+        for: 20s
+        labels: {severity: page}
+        annotations:
+          summary: "consumer group {{ $labels.group }} is {{ $value }} messages behind on {{ $labels.topic }}"
+
+      - alert: DeadLetterMessages
+        expr: delta(kafka_dlq_messages[2m]) > 0
+        for: 10s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.topic }} gained messages in the last 2 minutes"
+
+      - alert: OutboxStalled
+        expr: max by (service) (outbox_oldest_age_seconds) > 30
+        for: 10s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.service }} has an outbox row unpublished for {{ $value }}s"
+
+      - alert: KafkaUnderReplicated
+        expr: kafka_under_replicated_partitions > 0
+        for: 15s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $value }} partitions have fewer in-sync replicas than replicas"
+
+      - alert: KafkaUnreachable
+        expr: kafka_exporter_scrape_ok == 0
+        for: 15s
+        labels: {severity: page}
+        annotations:
+          summary: "the Kafka exporter cannot reach the cluster"
+
+      - alert: SagaCompensations
+        expr: increase(saga_compensations_total[1m]) > 0
+        labels: {severity: warn}
+        annotations:
+          summary: "applications are being compensated (saga steps are failing)"
+
+      - alert: HighErrorRate
+        expr: |
+          sum by (service) (rate(http_server_duration_seconds_count{status=~"5.."}[1m]))
+            / sum by (service) (rate(http_server_duration_seconds_count[1m])) > 0.05
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.service }} is returning more than 5% 5xx"
+
+      - alert: SearchLatencySLO
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(http_server_duration_seconds_bucket{service="search", route=~"GET .*search.*"}[1m]))) > 0.2
+        for: 2m
+        labels: {severity: warn}
+        annotations:
+          summary: "search p95 is {{ $value }}s, above the 200 ms target"
