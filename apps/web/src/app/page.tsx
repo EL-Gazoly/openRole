@@ -1,11 +1,28 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { searchListings } from '@/lib/api';
+import { searchListings, SITE_URL } from '@/lib/api';
+import { jsonLd } from '@/lib/seo';
 
 type SearchParams = { q?: string; category?: string; country?: string; seniority?: string };
 
 const categories = ['engineering', 'design', 'product', 'data', 'marketing', 'sales', 'support', 'operations'];
 const seniorities = ['junior', 'mid', 'senior', 'lead'];
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SearchParams> }): Promise<Metadata> {
+  const f = await searchParams;
+  const qs = new URLSearchParams();
+  for (const key of ['category', 'country', 'seniority'] as const) {
+    if (f[key]) qs.set(key, f[key]);
+  }
+  const canonical = `${SITE_URL}/${qs.size ? `?${qs}` : ''}`;
+  return {
+    title: 'Openrole: tech jobs',
+    description: 'Browse open engineering, design, product and data roles.',
+    alternates: { canonical },
+    robots: f.q ? { index: false, follow: true } : undefined,
+  };
+}
 
 export default function Home({ searchParams }: { searchParams: Promise<SearchParams> }) {
   return (
@@ -21,6 +38,22 @@ async function Browse({ searchParams }: { searchParams: Promise<SearchParams> })
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'Openrole',
+            url: SITE_URL,
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: `${SITE_URL}/?q={search_term_string}`,
+              'query-input': 'required name=search_term_string',
+            },
+          }),
+        }}
+      />
       <h1 className="text-3xl font-semibold">Openrole</h1>
       <p className="mt-1 text-neutral-600">Browse open roles.</p>
 
