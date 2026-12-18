@@ -2,7 +2,7 @@
 
 A job board built to practice backend and infrastructure work: replication, partitioning, failover, messaging, Kubernetes and observability. Work is split into phases, each with a decision log in `docs/decisions/`.
 
-Status: Phase 8 done (real 404 and 410 for jobs, `JobPosting` structured data, sitemaps, robots, edge caching tested with an nginx stand-in). The workflows have not run on GitHub yet and Cloudflare was never applied. Next: Phase 9.
+Status: Phase 9 done (metrics, traces through Kafka and gRPC, alerts, three chaos experiments with hypotheses; no Sentry or log store, no pod-level chaos). The workflows have not run on GitHub yet and Cloudflare was never applied. Next: Phase 10.
 
 Phase 10 (AI) is done and standalone: local embeddings and a small local language model through Ollama, pgvector search, resume-to-job scores and explanations, evaluated on a synthetic labelled set (see the closing summary below and `docs/decisions/phase-10.md`). It is not yet wired into the Phase 5 services or the web app.
 
@@ -116,6 +116,22 @@ node scripts/phase10/eval-safety.js docs/benchmarks/phase-10-safety.json
 
 `eval.js` needs only Ollama; the other scripts also need the pgvector container. `eval-product.js` empties the AI service's `listing_embeddings` table before indexing the evaluation set.
 
+Phase 9 (observability and chaos; needs the Phase 5 Compose stack and the services running; stop the Phase 1 containers first, memory is tight):
+
+```bash
+cp deploy/observability/.env.example .env   # optional, local Grafana password
+docker compose -f docker-compose.observability.yml up -d
+./scripts/services-migrate.sh
+(cd services && npm install && npm run build)
+node scripts/phase9/webhook-sink.js /tmp/p9-webhook.jsonl &
+ENABLE_FAULTS=1 ./scripts/services-run.sh start
+node scripts/phase9/chaos.js poison
+node scripts/phase9/chaos.js kill-matching 20 100
+node scripts/phase9/trace-coverage.js docs/benchmarks/phase-9-chaos-steady-trace-coverage.json
+```
+
+Grafana is on `localhost:3001` (user `admin`, password from `GRAFANA_ADMIN_PASSWORD`, default `openrole-local`; lab only), Prometheus on 9090, Alertmanager on 9093, Jaeger on 16686, service metrics on each service's HTTP port at `/metrics` and the Kafka exporter on 9308. `OBSERVABILITY=off|metrics|full` selects what the services emit. `OUTBOX_POLL_MS` and `KAFKAJS_IDLE_FIX=0` are tuning and test switches. Chaos experiments are `poison`, `steady`, `kill-matching` (`OUTAGE=<seconds>`) and `kill-broker`. Results are in `docs/benchmarks/phase-9-*`, the incidents in `docs/failures/phase-9-*`.
+
 ## Layout
 
 - `apps/api`: NestJS API
@@ -124,6 +140,8 @@ node scripts/phase10/eval-safety.js docs/benchmarks/phase-10-safety.json
 - `services`: Phase 5 microservices, event and gRPC contracts, per-service tables
 - `deploy`: Helm chart (with canary support) and kind configuration
 - `deploy/edge`: nginx cache config used as the local CDN
+- `deploy/observability`: Prometheus rules, Alertmanager, Jaeger and Grafana configuration and dashboard
+- `scripts/phase9`: chaos experiments, trace coverage, overhead and idle CPU measurements
 - `infra/terraform`: modules, staging and production environments, Cloudflare config, `CONTRACT.md`
 - `.github/workflows`: `ci.yml` and `deploy.yml`
 - `db`: migrations and seed data
