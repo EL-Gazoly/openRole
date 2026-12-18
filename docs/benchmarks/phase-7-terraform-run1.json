@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-18T12:56:32.901Z",
+  "target": "Moto (motoserver/moto) on localhost:4566, not real AWS",
+  "terraform": "1.17.3",
+  "manual_delete_response": "{\"repository\": {\"repositoryArn\": \"arn:aws:ecr:eu-central-1:123456789012:repository/openrole-staging/search\", \"registryId",
+  "rejected_message_found": true,
+  "steps": [
+    {
+      "step": "destroy-leftovers",
+      "seconds": 35.65,
+      "exit": 0,
+      "ok": true,
+      "summary": "Plan: 0 to add, 0 to change, 40 to destroy."
+    },
+    {
+      "step": "init",
+      "seconds": 1.17,
+      "exit": 0,
+      "ok": true,
+      "summary": ""
+    },
+    {
+      "step": "validate",
+      "seconds": 1.22,
+      "exit": 0,
+      "ok": true,
+      "summary": ""
+    },
+    {
+      "step": "plan-fresh",
+      "seconds": 2.22,
+      "exit": 0,
+      "ok": true,
+      "summary": "Plan: 40 to add, 0 to change, 0 to destroy."
+    },
+    {
+      "step": "apply",
+      "seconds": 57.25,
+      "exit": 0,
+      "ok": true,
+      "summary": "Apply complete! Resources: 40 added, 0 changed, 0 destroyed."
+    },
+    {
+      "step": "plan-after-apply",
+      "seconds": 3.46,
+      "exit": 2,
+      "ok": false,
+      "summary": "Plan: 0 to add, 2 to change, 0 to destroy."
+    },
+    {
+      "step": "plan-after-manual-delete",
+      "seconds": 3.49,
+      "exit": 2,
+      "ok": true,
+      "summary": "Plan: 2 to add, 3 to change, 0 to destroy."
+    },
+    {
+      "step": "apply-repair-drift",
+      "seconds": 4.43,
+      "exit": 0,
+      "ok": true,
+      "summary": "Plan: 2 to add, 3 to change, 0 to destroy."
+    },
+    {
+      "step": "plan-after-repair",
+      "seconds": 3.45,
+      "exit": 0,
+      "ok": true,
+      "summary": ""
+    },
+    {
+      "step": "plan-rejects-open-admin-cidr",
+      "seconds": 3.43,
+      "exit": 1,
+      "ok": true,
+      "summary": "Planning failed. Terraform encountered an error while generating this plan."
+    },
+    {
+      "step": "destroy",
+      "seconds": 35.46,
+      "exit": 0,
+      "ok": true,
+      "summary": "Plan: 0 to add, 0 to change, 40 to destroy."
+    }
+  ]
+}
