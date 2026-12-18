@@ -1,0 +1,31 @@
+{
+  "workload": "search",
+  "candidateTag": "0.4.0",
+  "canaryEnvOverrides": [],
+  "windowS": 20,
+  "rps": 20,
+  "start": "2026-12-18T13:06:21.487Z",
+  "stableImageBefore": "openrole/search:0.3.0",
+  "canaryReadySeconds": 12.718,
+  "canaryReady": true,
+  "window": {
+    "service": {
+      "requests": 390,
+      "errors": 0,
+      "errorRate": 0
+    },
+    "canaryPodDirect": {
+      "requests": 390,
+      "errors": 0,
+      "errorRate": 0
+    }
+  },
+  "windowSeconds": 20.028,
+  "promoteSeconds": 79.538,
+  "promoteOk": true,
+  "decision": "promote",
+  "reason": "canary error rate 0.00% over 390 requests",
+  "totalSeconds": 113.831,
+  "stableImageAfter": "openrole/search:0.4.0",
+  "canaryDeploymentGone": true
+}

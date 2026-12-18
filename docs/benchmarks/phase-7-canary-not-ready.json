@@ -1,0 +1,21 @@
+{
+  "workload": "search",
+  "candidateTag": "0.4.0",
+  "canaryEnvOverrides": [
+    "DB_URL_SEARCH_DB"
+  ],
+  "windowS": 20,
+  "rps": 20,
+  "start": "2026-12-18T13:08:18.175Z",
+  "stableImageBefore": "openrole/search:0.4.0",
+  "canaryReadySeconds": 60.353,
+  "canaryReady": false,
+  "canaryPodState": "search-canary-6496946875-4s95d   0/1   Running   3 (32s ago)   60s",
+  "abortCleanupSeconds": 0.45,
+  "abortOk": true,
+  "decision": "abort",
+  "reason": "canary not ready within 60s",
+  "totalSeconds": 60.849,
+  "stableImageAfter": "openrole/search:0.4.0",
+  "canaryDeploymentGone": true
+}
